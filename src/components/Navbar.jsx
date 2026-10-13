@@ -1,18 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { BRAND_INFO } from '../data/contentData';
 
 export default function Navbar({ activePage, setActivePage }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const [activeSection, setActiveSection] = useState('');
+  const scrollLockTimeoutRef = useRef(null);
 
   const navLinks = [
     { label: 'LAYANAN', id: 'layanan', page: 'home' },
@@ -23,23 +17,89 @@ export default function Navbar({ activePage, setActivePage }) {
     { label: 'KONTAK', id: 'kontak', page: 'home' },
   ];
 
+  // Scroll spy to detect active section in view
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+
+      if (activePage === 'portfolio') {
+        setActiveSection('portfolio-dedicated');
+        return;
+      }
+
+      // If user just clicked a nav link, keep it locked during smooth scrolling
+      if (scrollLockTimeoutRef.current) return;
+
+      // When at the very top (Hero section), no section should be underlined
+      if (window.scrollY < 260) {
+        setActiveSection('');
+        return;
+      }
+
+      // When near bottom of page -> strictly activate 'kontak'
+      const scrollPosition = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
+
+      if (scrollPosition + windowHeight >= documentHeight - 120) {
+        setActiveSection('kontak');
+        return;
+      }
+
+      // Check sections in actual DOM order
+      const sections = ['usp', 'layanan', 'harga', 'tim', 'kontak'];
+      const viewportTrigger = 180;
+      let current = '';
+
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= viewportTrigger && rect.bottom > viewportTrigger) {
+            current = id;
+            break;
+          }
+        }
+      }
+
+      setActiveSection(current);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (scrollLockTimeoutRef.current) clearTimeout(scrollLockTimeoutRef.current);
+    };
+  }, [activePage]);
+
   const handleNavClick = (link) => {
     setMobileMenuOpen(false);
 
     if (link.page === 'portfolio') {
       setActivePage('portfolio');
+      setActiveSection('portfolio-dedicated');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      if (activePage !== 'home') {
-        setActivePage('home');
-        setTimeout(() => {
-          const el = document.getElementById(link.id);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-      } else {
+      return;
+    }
+
+    // Lock active section strictly to the clicked link so no other link flashes
+    setActiveSection(link.id);
+    if (scrollLockTimeoutRef.current) clearTimeout(scrollLockTimeoutRef.current);
+    scrollLockTimeoutRef.current = setTimeout(() => {
+      scrollLockTimeoutRef.current = null;
+    }, 900);
+
+    if (activePage !== 'home') {
+      setActivePage('home');
+      setTimeout(() => {
         const el = document.getElementById(link.id);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }
+      }, 100);
+    } else {
+      const el = document.getElementById(link.id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -61,6 +121,7 @@ export default function Navbar({ activePage, setActivePage }) {
         <div
           onClick={() => {
             setActivePage('home');
+            setActiveSection('');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', cursor: 'pointer', userSelect: 'none' }}
@@ -94,44 +155,70 @@ export default function Navbar({ activePage, setActivePage }) {
           </div>
         </div>
 
-        {/* Desktop Nav Links */}
-        <nav style={{ display: 'none', alignItems: 'center', gap: '1.5rem' }} className="desktop-nav">
+        {/* Desktop Nav Links: Only ONE active line, 100% solid flat, NO glow/neon */}
+        <nav style={{ display: 'none', alignItems: 'center', gap: '1.75rem' }} className="desktop-nav">
           {navLinks.map((link) => {
-            const isPortfolioActive = link.page === 'portfolio' && activePage === 'portfolio';
+            const isActive =
+              (link.page === 'portfolio' && activePage === 'portfolio') ||
+              (activePage === 'home' && activeSection === link.id);
+
             return (
               <button
                 key={link.label}
                 onClick={() => handleNavClick(link)}
                 style={{
-                  fontSize: '0.78rem',
-                  fontWeight: isPortfolioActive ? 800 : 700,
+                  position: 'relative',
+                  fontSize: '0.8rem',
+                  fontWeight: isActive ? 800 : 700,
                   letterSpacing: '0.04em',
-                  color: isPortfolioActive ? 'var(--color-navy)' : 'var(--color-text-secondary)',
-                  padding: '0.35rem 0.55rem',
-                  borderRadius: 'var(--radius-xs)',
-                  backgroundColor: isPortfolioActive ? 'var(--color-lime-light)' : 'transparent',
-                  transition: 'all var(--transition-fast)',
+                  color: isActive ? 'var(--color-navy)' : 'var(--color-text-secondary)',
+                  padding: '0.45rem 0.15rem',
+                  transition: 'color 0.15s ease',
+                  display: 'inline-flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.color = 'var(--color-navy)';
+                  if (!isActive) e.currentTarget.style.color = 'var(--color-navy)';
                 }}
                 onMouseLeave={(e) => {
-                  if (!isPortfolioActive) {
-                    e.currentTarget.style.color = 'var(--color-text-secondary)';
-                  }
+                  if (!isActive) e.currentTarget.style.color = 'var(--color-text-secondary)';
                 }}
               >
-                {link.label}
+                <span>{link.label}</span>
+
+                {/* Flat, Solid, Clean Underline Bar (No Glow / No Neon) */}
+                <span
+                  style={{
+                    position: 'absolute',
+                    bottom: '-2px',
+                    left: 0,
+                    right: 0,
+                    height: '2.5px',
+                    backgroundColor: 'var(--color-lime)',
+                    borderRadius: '2px',
+                    transform: isActive ? 'scaleX(1)' : 'scaleX(0)',
+                    transformOrigin: 'center',
+                    transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease',
+                    opacity: isActive ? 1 : 0,
+                    boxShadow: 'none', // Flat, no neon, no blur
+                  }}
+                />
               </button>
             );
           })}
         </nav>
 
-        {/* Desktop Right CTA matching reference */}
+        {/* Desktop Right CTA */}
         <div style={{ display: 'none', alignItems: 'center', gap: '0.75rem' }} className="desktop-cta">
           <button
             onClick={() => {
               if (activePage !== 'home') setActivePage('home');
+              setActiveSection('kontak');
+              if (scrollLockTimeoutRef.current) clearTimeout(scrollLockTimeoutRef.current);
+              scrollLockTimeoutRef.current = setTimeout(() => {
+                scrollLockTimeoutRef.current = null;
+              }, 900);
               setTimeout(() => {
                 const el = document.getElementById('kontak');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -166,7 +253,7 @@ export default function Navbar({ activePage, setActivePage }) {
         </button>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div
           style={{
@@ -176,29 +263,44 @@ export default function Navbar({ activePage, setActivePage }) {
           }}
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-            {navLinks.map((link) => (
-              <button
-                key={link.label}
-                onClick={() => handleNavClick(link)}
-                style={{
-                  padding: '0.65rem 0.85rem',
-                  textAlign: 'left',
-                  borderRadius: 'var(--radius-xs)',
-                  backgroundColor: link.page === 'portfolio' && activePage === 'portfolio' ? 'var(--color-lime-light)' : 'transparent',
-                  fontWeight: 700,
-                  color: 'var(--color-navy)',
-                  fontSize: '0.85rem',
-                  letterSpacing: '0.04em',
-                }}
-              >
-                {link.label}
-              </button>
-            ))}
+            {navLinks.map((link) => {
+              const isActive =
+                (link.page === 'portfolio' && activePage === 'portfolio') ||
+                (activePage === 'home' && activeSection === link.id);
+
+              return (
+                <button
+                  key={link.label}
+                  onClick={() => handleNavClick(link)}
+                  style={{
+                    padding: '0.75rem 1rem',
+                    textAlign: 'left',
+                    borderRadius: 'var(--radius-xs)',
+                    backgroundColor: isActive ? 'var(--color-lime-light)' : 'transparent',
+                    borderLeft: isActive ? '3.5px solid var(--color-lime)' : '3.5px solid transparent',
+                    fontWeight: isActive ? 800 : 700,
+                    color: 'var(--color-navy)',
+                    fontSize: '0.85rem',
+                    letterSpacing: '0.04em',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    transition: 'all 0.15s ease',
+                  }}
+                >
+                  <span>{link.label}</span>
+                  {isActive && (
+                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'var(--color-navy)' }} />
+                  )}
+                </button>
+              );
+            })}
 
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 if (activePage !== 'home') setActivePage('home');
+                setActiveSection('kontak');
                 setTimeout(() => {
                   const el = document.getElementById('kontak');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
