@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import UspSection from './components/UspSection';
-import ServicesSection from './components/ServicesSection';
 import PricingSection from './components/PricingSection';
 import PortfolioPreviewSection from './components/PortfolioPreviewSection';
 import PortfolioCatalogPage from './components/PortfolioCatalogPage';
@@ -27,15 +25,6 @@ export default function App() {
 
   const handleSelectPackage = (packageName) => {
     setPrefilledPackage(packageName);
-    setActivePage('home');
-    setTimeout(() => {
-      const el = document.getElementById('kontak');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 100);
-  };
-
-  const handleSelectService = (serviceTitle) => {
-    setPrefilledPackage(serviceTitle);
     setActivePage('home');
     setTimeout(() => {
       const el = document.getElementById('kontak');
@@ -77,16 +66,10 @@ export default function App() {
               onConsultClick={handleConsultClick}
             />
 
-            {/* 2. Yang Membedakan Kami (USP) */}
-            <UspSection />
-
-            {/* 3. Layanan, Workflow 7 Langkah, & Tech Stack */}
-            <ServicesSection onSelectService={handleSelectService} />
-
-            {/* 4. Paket Harga Terstruktur (Sesuai Permintaan User) */}
+            {/* 2. Paket Harga Terstruktur */}
             <PricingSection onSelectPackage={handleSelectPackage} />
 
-            {/* 5. Cuplikan Portofolio Unggulan & Banner Halaman Khusus */}
+            {/* 3. Cuplikan Portofolio Unggulan */}
             <PortfolioPreviewSection
               onOpenAllPortfolio={handleOpenPortfolio}
               onSelectProject={(proj) => {
@@ -95,17 +78,17 @@ export default function App() {
               }}
             />
 
-            {/* 6. Tentang Kami, Visi, Misi, & Profil Tim (Zahwan, Hafiz, Fatur) */}
-            <AboutTeamSection />
+            {/* 4. Tentang Kami (Gabungan Keunggulan & Founding Team) */}
+            <AboutTeamSection onConsultClick={handleConsultClick} />
 
-            {/* 7. Formulir Permintaan Konsultasi & FAQ */}
+            {/* 5. Kontak & Konsultasi Langsung */}
             <ContactSection
               prefilledPackage={prefilledPackage}
               prefilledProject={prefilledProject}
             />
           </>
         ) : (
-          /* Halaman Katalog Portofolio Terpisah (Sesuai Permintaan User) */
+          /* Halaman Katalog Portofolio Terpisah */
           <PortfolioCatalogPage
             onBackToHome={handleBackToHome}
             onConsultWithProject={handleConsultWithProject}

@@ -1,9 +1,18 @@
-import React from 'react';
-import { ArrowUpRight, ArrowRight, ShieldCheck, Zap, Activity } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
 import HeroCanvas3D from './HeroCanvas3D';
-import { BRAND_INFO } from '../data/contentData';
 
 export default function HeroSection({ onOpenPortfolio, onConsultClick }) {
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const checkIsDesktop = () => {
+      setIsDesktop(window.innerWidth >= 900);
+    };
+    checkIsDesktop();
+    window.addEventListener('resize', checkIsDesktop);
+    return () => window.removeEventListener('resize', checkIsDesktop);
+  }, []);
   return (
     <section id="hero" style={{ position: 'relative', overflow: 'hidden', paddingTop: '3.5rem', paddingBottom: '4.5rem' }}>
       <div className="container">
@@ -18,28 +27,6 @@ export default function HeroSection({ onOpenPortfolio, onConsultClick }) {
         >
           {/* Left Column: Copywriting, Buttons, & Stats */}
           <div>
-            {/* Top Pill Tag */}
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                padding: '0.35rem 0.85rem',
-                backgroundColor: 'var(--color-surface)',
-                border: '1px solid var(--color-border)',
-                borderRadius: 'var(--radius-sm)',
-                marginBottom: '1.5rem',
-                fontSize: '0.78rem',
-                fontWeight: 750,
-                color: 'var(--color-navy)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.04em',
-              }}
-            >
-              <span style={{ width: '8px', height: '8px', backgroundColor: 'var(--color-lime)', borderRadius: '2px', display: 'inline-block' }} />
-              MITRA PERTUMBUHAN DIGITAL & WEB DEVELOPER
-            </div>
-
             {/* Headline matching Reference Image */}
             <h1
               style={{
@@ -70,7 +57,7 @@ export default function HeroSection({ onOpenPortfolio, onConsultClick }) {
                 maxWidth: '540px',
               }}
             >
-              Mitra pertumbuhan digital untuk organisasi kampus, UMKM, dan instansi. Transparansi progres real-time, fleksibel, dan berorientasi hasil nyata.
+              Pengembang website modern untuk organisasi kampus, UMKM, dan instansi. Transparansi progres real-time, fleksibel, dan berorientasi hasil nyata.
             </p>
 
             {/* Action Buttons */}
@@ -80,7 +67,6 @@ export default function HeroSection({ onOpenPortfolio, onConsultClick }) {
                 flexWrap: 'wrap',
                 gap: '0.85rem',
                 alignItems: 'center',
-                marginBottom: '3rem',
               }}
             >
               <button
@@ -100,48 +86,10 @@ export default function HeroSection({ onOpenPortfolio, onConsultClick }) {
                 LIHAT SEMUA PORTOFOLIO
               </button>
             </div>
-
-            {/* Stats Row beneath buttons */}
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '2.5rem',
-                borderTop: '1px solid var(--color-border)',
-                paddingTop: '1.75rem',
-              }}
-            >
-              <div>
-                <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2rem', fontWeight: 800, color: 'var(--color-navy)', lineHeight: 1 }}>
-                  3+
-                </div>
-                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--color-text-secondary)', textTransform: 'uppercase', marginTop: '0.35rem', letterSpacing: '0.04em' }}>
-                  PROYEK FASE AWAL
-                </div>
-              </div>
-
-              <div>
-                <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2rem', fontWeight: 800, color: 'var(--color-navy)', lineHeight: 1 }}>
-                  100%
-                </div>
-                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--color-text-secondary)', textTransform: 'uppercase', marginTop: '0.35rem', letterSpacing: '0.04em' }}>
-                  TRANSPARANSI PENGERJAAN
-                </div>
-              </div>
-
-              <div>
-                <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2rem', fontWeight: 800, color: 'var(--color-navy)', lineHeight: 1 }}>
-                  &lt; 2.5s
-                </div>
-                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--color-text-secondary)', textTransform: 'uppercase', marginTop: '0.35rem', letterSpacing: '0.04em' }}>
-                  SKOR LCP LIGHTHOUSE
-                </div>
-              </div>
-            </div>
           </div>
 
-          {/* Right Column: Reference Frame with 3D Animated Content */}
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
+          {/* Right Column: Reference Frame with 3D Animated Content (Hanya tampil di Desktop / bukan HP) */}
+          <div className="hero-visual-col" style={{ display: 'flex', justifyContent: 'center' }}>
             <div
               style={{
                 width: '100%',
@@ -203,8 +151,8 @@ export default function HeroSection({ onOpenPortfolio, onConsultClick }) {
                   justifyContent: 'center',
                 }}
               >
-                {/* 3D Moving Canvas */}
-                <HeroCanvas3D />
+                {/* 3D Moving Canvas (Hanya dimuat jika dibuka di Desktop / bukan HP) */}
+                {isDesktop && <HeroCanvas3D />}
 
                 {/* Subtle Interactive Instruction Tag */}
                 <div
@@ -259,9 +207,17 @@ export default function HeroSection({ onOpenPortfolio, onConsultClick }) {
       </div>
 
       <style>{`
-        @media (min-width: 960px) {
+        /* Sembunyikan elemen visual bergerak di HP (< 900px) */
+        .hero-visual-col {
+          display: none !important;
+        }
+
+        @media (min-width: 900px) {
           .hero-grid {
             grid-template-columns: 1.15fr 0.85fr !important;
+          }
+          .hero-visual-col {
+            display: flex !important;
           }
         }
       `}</style>

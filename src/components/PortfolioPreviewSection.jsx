@@ -1,30 +1,28 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 
-export default function PortfolioPreviewSection({ onOpenAllPortfolio, onSelectProject }) {
+export default function PortfolioPreviewSection({ onOpenAllPortfolio }) {
   const previewProjects = [
     {
       id: 'bem-fest',
-      tag: 'KAMPUS & EVENT',
       title: 'HIMPUNAN MAHASISWA DIGITAL',
-      client: 'BEM & Himpunan Kampus',
-      desc: 'Platform pendaftaran digital terpadu, informasi kepanitiaan, dan sistem pendaftaran anggota baru bebas antrean.',
+      year: '2024',
       image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80',
+      link: '',
     },
     {
       id: 'kopi-seduh',
-      tag: 'UMKM & KATALOG',
       title: 'KOPI KARYA UMKM',
-      client: 'Roastery & Kedai Kopi',
-      desc: 'Katalog interaktif menu kopi dengan pemesanan cepat langsung ke WhatsApp, dilengkapi navigasi rasa produk.',
+      year: '2024',
       image: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80',
+      link: '',
     },
     {
       id: 'sinergi-logistik',
-      tag: 'INSTANSI & BISNIS',
       title: 'LOGISTIC CONNECT PROFILE',
-      desc: 'Company profile korporat modern dengan fitur penawaran tender instansi dan pelacakan armada ekspedisi.',
+      year: '2023',
       image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
+      link: '',
     },
   ];
 
@@ -53,12 +51,12 @@ export default function PortfolioPreviewSection({ onOpenAllPortfolio, onSelectPr
 
           <div style={{ maxWidth: '440px' }}>
             <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>
-              Pilihan proyek terverifikasi yang mewakili standar kerja dan performa rekayasa web yang kami rilis untuk klien kami.
+              Pilihan karya representatif yang mewakili standar pengerjaan dan performa rekayasa web dari tim DPS'C.
             </p>
           </div>
         </div>
 
-        {/* 3 Mockup Cards Grid */}
+        {/* Portfolio Cards Grid: Hanya Judul, Tahun, dan Gambar */}
         <div
           style={{
             display: 'grid',
@@ -67,79 +65,96 @@ export default function PortfolioPreviewSection({ onOpenAllPortfolio, onSelectPr
             marginBottom: '3.5rem',
           }}
         >
-          {previewProjects.map((p) => (
-            <div
-              key={p.id}
-              className="card"
-              onClick={onOpenAllPortfolio}
-              style={{
-                cursor: 'pointer',
-                padding: '0',
-                overflow: 'hidden',
-                backgroundColor: 'var(--color-surface)',
-                border: '1.5px solid var(--color-border)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-              }}
-            >
-              <div>
-                {/* Image Frame */}
+          {previewProjects.map((p) => {
+            const CardInner = (
+              <div
+                className="card"
+                style={{
+                  padding: 0,
+                  overflow: 'hidden',
+                  backgroundColor: 'var(--color-surface)',
+                  border: '1.5px solid var(--color-border)',
+                  borderRadius: 'var(--radius-md)',
+                  transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                  cursor: p.link ? 'pointer' : 'default',
+                  height: '100%',
+                }}
+              >
+                {/* Gambar */}
                 <div style={{ position: 'relative', height: '230px', backgroundColor: '#EAECE6', overflow: 'hidden' }}>
                   <img
                     src={p.image}
                     alt={p.title}
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
-                  {/* Tag inside image */}
-                  <div
+                  {p.link && (
+                    <div
+                      style={{
+                        position: 'absolute',
+                        top: '12px',
+                        right: '12px',
+                        backgroundColor: 'rgba(12, 20, 26, 0.85)',
+                        color: '#FFFFFF',
+                        borderRadius: '50%',
+                        width: '32px',
+                        height: '32px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                      title="Buka Website"
+                    >
+                      <ExternalLink size={15} />
+                    </div>
+                  )}
+                </div>
+
+                {/* Judul & Tahun */}
+                <div style={{ padding: '1.5rem' }}>
+                  <span
                     style={{
-                      position: 'absolute',
-                      top: '12px',
-                      left: '12px',
-                      backgroundColor: 'rgba(12, 20, 26, 0.9)',
-                      color: '#FFFFFF',
-                      fontSize: '0.68rem',
-                      fontWeight: 800,
-                      padding: '0.25rem 0.65rem',
-                      borderRadius: 'var(--radius-xs)',
+                      display: 'block',
+                      fontSize: '0.78rem',
+                      fontWeight: 750,
+                      color: 'var(--color-text-secondary)',
+                      marginBottom: '0.35rem',
                       letterSpacing: '0.04em',
                     }}
                   >
-                    {p.tag}
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div style={{ padding: '1.75rem 1.5rem 1.25rem 1.5rem' }}>
-                  <h3 style={{ fontSize: '1.15rem', color: 'var(--color-navy)', textTransform: 'uppercase', marginBottom: '0.65rem' }}>
+                    Tahun {p.year}
+                  </span>
+                  <h3
+                    style={{
+                      fontSize: '1.2rem',
+                      fontWeight: 800,
+                      color: 'var(--color-navy)',
+                      textTransform: 'uppercase',
+                      lineHeight: 1.25,
+                      letterSpacing: '-0.02em',
+                    }}
+                  >
                     {p.title}
                   </h3>
-                  <p style={{ fontSize: '0.88rem', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
-                    {p.desc}
-                  </p>
                 </div>
               </div>
+            );
 
-              {/* Bottom footer bar */}
-              <div
-                style={{
-                  padding: '0.9rem 1.5rem',
-                  borderTop: '1px solid var(--color-border)',
-                  backgroundColor: 'var(--color-bg)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  fontSize: '0.78rem',
-                  fontWeight: 750,
-                  color: 'var(--color-navy)',
-                }}
+            return p.link ? (
+              <a
+                key={p.id}
+                href={p.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ textDecoration: 'none', display: 'block' }}
               >
-                <span>LIHAT STUDI KASUS</span>
-                <ArrowRight size={15} />
+                {CardInner}
+              </a>
+            ) : (
+              <div key={p.id} style={{ display: 'block' }}>
+                {CardInner}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Big Dark Banner underneath matching reference */}
@@ -173,7 +188,7 @@ export default function PortfolioPreviewSection({ onOpenAllPortfolio, onSelectPr
               INGIN MELIHAT LEBIH BANYAK STUDI KASUS PROYEK?
             </h3>
             <p style={{ color: '#94A3B8', fontSize: '0.925rem', lineHeight: 1.6 }}>
-              Eksplorasi database studi kasus, portofolio kampus, komersial hingga sistem internal yang telah kami rilis.
+              Eksplorasi database portofolio kampus, komersial hingga sistem internal yang telah kami rilis.
             </p>
           </div>
 

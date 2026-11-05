@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowRight } from 'lucide-react';
-import { BRAND_INFO } from '../data/contentData';
 
 export default function Navbar({ activePage, setActivePage }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -9,11 +8,9 @@ export default function Navbar({ activePage, setActivePage }) {
   const scrollLockTimeoutRef = useRef(null);
 
   const navLinks = [
-    { label: 'LAYANAN', id: 'layanan', page: 'home' },
     { label: 'PAKET HARGA', id: 'harga', page: 'home' },
-    { label: 'KEUNGGULAN', id: 'usp', page: 'home' },
+    { label: 'PORTOFOLIO', id: 'portofolio-preview', page: 'home' },
     { label: 'TENTANG KAMI', id: 'tim', page: 'home' },
-    { label: 'PORTOFOLIO', id: 'portfolio-dedicated', page: 'portfolio' },
     { label: 'KONTAK', id: 'kontak', page: 'home' },
   ];
 
@@ -23,7 +20,7 @@ export default function Navbar({ activePage, setActivePage }) {
       setIsScrolled(window.scrollY > 20);
 
       if (activePage === 'portfolio') {
-        setActiveSection('portfolio-dedicated');
+        setActiveSection('portofolio-preview');
         return;
       }
 
@@ -46,8 +43,8 @@ export default function Navbar({ activePage, setActivePage }) {
         return;
       }
 
-      // Check sections in actual DOM order
-      const sections = ['usp', 'layanan', 'harga', 'tim', 'kontak'];
+      // Check sections in actual landing page DOM order
+      const sections = ['harga', 'portofolio-preview', 'tim', 'kontak'];
       const viewportTrigger = 180;
       let current = '';
 
@@ -79,7 +76,7 @@ export default function Navbar({ activePage, setActivePage }) {
 
     if (link.page === 'portfolio') {
       setActivePage('portfolio');
-      setActiveSection('portfolio-dedicated');
+      setActiveSection('portofolio-preview');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -109,57 +106,39 @@ export default function Navbar({ activePage, setActivePage }) {
         position: 'sticky',
         top: 0,
         zIndex: 50,
-        backgroundColor: 'rgba(247, 248, 243, 0.94)',
-        backdropFilter: 'blur(10px)',
-        WebkitBackdropFilter: 'blur(10px)',
-        borderBottom: '1px solid var(--color-border)',
+        backgroundColor: 'var(--color-lime)',
+        borderBottom: '2px solid var(--color-navy)',
+        boxShadow: '0 4px 20px rgba(12, 20, 26, 0.08)',
         transition: 'all 0.2s ease',
       }}
     >
-      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '4.75rem' }}>
-        {/* Brand Logo */}
+      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '3.6rem' }}>
+        {/* Brand Logo with New Uploaded Horizontal Logo */}
         <div
           onClick={() => {
             setActivePage('home');
             setActiveSection('');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', cursor: 'pointer', userSelect: 'none' }}
+          style={{ display: 'flex', alignItems: 'center', cursor: 'pointer', userSelect: 'none' }}
         >
-          <div
+          <img
+            src="/dpsc-logo.png"
+            alt="DPS Creators"
             style={{
-              width: '40px',
-              height: '40px',
-              borderRadius: '8px',
-              overflow: 'hidden',
-              border: '1.5px solid var(--color-navy)',
-              backgroundColor: 'var(--color-lime)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
+              height: '33px',
+              width: 'auto',
+              objectFit: 'contain',
+              display: 'block',
             }}
-          >
-            <img src="/dpsc-logo.png" alt="DPS'C" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-          </div>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-              <span style={{ fontFamily: 'var(--font-heading)', fontSize: '1.35rem', fontWeight: 800, color: 'var(--color-navy)', letterSpacing: '-0.03em' }}>
-                DPS'C
-              </span>
-              <span className="geo-dot" />
-            </div>
-            <span style={{ display: 'block', fontSize: '0.68rem', color: 'var(--color-text-secondary)', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-              DEVELOPMENT PER SECOND CREATOR
-            </span>
-          </div>
+          />
         </div>
 
-        {/* Desktop Nav Links: Only ONE active line, 100% solid flat, NO glow/neon */}
-        <nav style={{ display: 'none', alignItems: 'center', gap: '1.75rem' }} className="desktop-nav">
+        {/* Desktop Nav Links (Compact) */}
+        <nav style={{ display: 'none', alignItems: 'center', gap: '1.45rem' }} className="desktop-nav">
           {navLinks.map((link) => {
             const isActive =
-              (link.page === 'portfolio' && activePage === 'portfolio') ||
+              (link.id === 'portofolio-preview' && activePage === 'portfolio') ||
               (activePage === 'home' && activeSection === link.id);
 
             return (
@@ -168,40 +147,41 @@ export default function Navbar({ activePage, setActivePage }) {
                 onClick={() => handleNavClick(link)}
                 style={{
                   position: 'relative',
-                  fontSize: '0.8rem',
-                  fontWeight: isActive ? 800 : 700,
+                  fontSize: '0.78rem',
+                  fontWeight: 800,
                   letterSpacing: '0.04em',
-                  color: isActive ? 'var(--color-navy)' : 'var(--color-text-secondary)',
-                  padding: '0.45rem 0.15rem',
-                  transition: 'color 0.15s ease',
+                  color: 'var(--color-navy)',
+                  padding: '0.25rem 0.1rem',
+                  transition: 'opacity 0.15s ease',
                   display: 'inline-flex',
                   flexDirection: 'column',
                   alignItems: 'center',
+                  opacity: isActive ? 1 : 0.75,
                 }}
                 onMouseEnter={(e) => {
-                  if (!isActive) e.currentTarget.style.color = 'var(--color-navy)';
+                  e.currentTarget.style.opacity = '1';
                 }}
                 onMouseLeave={(e) => {
-                  if (!isActive) e.currentTarget.style.color = 'var(--color-text-secondary)';
+                  if (!isActive) e.currentTarget.style.opacity = '0.75';
                 }}
               >
                 <span>{link.label}</span>
 
-                {/* Flat, Solid, Clean Underline Bar (No Glow / No Neon) */}
+                {/* Flat, Solid, Clean Navy Underline Bar */}
                 <span
                   style={{
                     position: 'absolute',
-                    bottom: '-2px',
+                    bottom: '-3px',
                     left: 0,
                     right: 0,
                     height: '2.5px',
-                    backgroundColor: 'var(--color-lime)',
+                    backgroundColor: 'var(--color-navy)',
                     borderRadius: '2px',
                     transform: isActive ? 'scaleX(1)' : 'scaleX(0)',
                     transformOrigin: 'center',
                     transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease',
                     opacity: isActive ? 1 : 0,
-                    boxShadow: 'none', // Flat, no neon, no blur
+                    boxShadow: 'none',
                   }}
                 />
               </button>
@@ -209,7 +189,7 @@ export default function Navbar({ activePage, setActivePage }) {
           })}
         </nav>
 
-        {/* Desktop Right CTA */}
+        {/* Desktop Right CTA: High Contrast Obsidian Navy (Compact) */}
         <div style={{ display: 'none', alignItems: 'center', gap: '0.75rem' }} className="desktop-cta">
           <button
             onClick={() => {
@@ -224,15 +204,36 @@ export default function Navbar({ activePage, setActivePage }) {
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }, 100);
             }}
-            className="btn btn-primary"
-            style={{ padding: '0.65rem 1.25rem', fontSize: '0.78rem', letterSpacing: '0.04em' }}
+            style={{
+              padding: '0.45rem 1.05rem',
+              fontSize: '0.75rem',
+              fontWeight: 800,
+              letterSpacing: '0.04em',
+              backgroundColor: 'var(--color-navy)',
+              color: 'var(--color-lime)',
+              border: '1.5px solid var(--color-navy)',
+              borderRadius: 'var(--radius-xs)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              boxShadow: '0 2px 6px rgba(12, 20, 26, 0.18)',
+              transition: 'all 0.15s ease',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = '#141E26';
+              e.currentTarget.style.transform = 'translateY(-1px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = 'var(--color-navy)';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
           >
-            KONSULTASI GRATIS
-            <ArrowRight size={15} />
+            <span>KONSULTASI GRATIS</span>
+            <ArrowRight size={14} />
           </button>
         </div>
 
-        {/* Mobile Burger Button */}
+        {/* Mobile Burger Button (Compact) */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Buka Menu"
@@ -240,16 +241,16 @@ export default function Navbar({ activePage, setActivePage }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            width: '38px',
-            height: '38px',
+            width: '34px',
+            height: '34px',
             borderRadius: 'var(--radius-xs)',
-            border: '1px solid var(--color-border)',
-            backgroundColor: 'var(--color-surface)',
+            border: '1.5px solid var(--color-navy)',
+            backgroundColor: 'transparent',
             color: 'var(--color-navy)',
           }}
           className="mobile-burger"
         >
-          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          {mobileMenuOpen ? <X size={18} strokeWidth={2.5} /> : <Menu size={18} strokeWidth={2.5} />}
         </button>
       </div>
 
@@ -257,15 +258,15 @@ export default function Navbar({ activePage, setActivePage }) {
       {mobileMenuOpen && (
         <div
           style={{
-            backgroundColor: 'var(--color-surface)',
-            borderBottom: '1px solid var(--color-border)',
+            backgroundColor: 'var(--color-lime)',
+            borderBottom: '2px solid var(--color-navy)',
             padding: '1.25rem 1.5rem',
           }}
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             {navLinks.map((link) => {
               const isActive =
-                (link.page === 'portfolio' && activePage === 'portfolio') ||
+                (link.id === 'portofolio-preview' && activePage === 'portfolio') ||
                 (activePage === 'home' && activeSection === link.id);
 
               return (
@@ -276,9 +277,9 @@ export default function Navbar({ activePage, setActivePage }) {
                     padding: '0.75rem 1rem',
                     textAlign: 'left',
                     borderRadius: 'var(--radius-xs)',
-                    backgroundColor: isActive ? 'var(--color-lime-light)' : 'transparent',
-                    borderLeft: isActive ? '3.5px solid var(--color-lime)' : '3.5px solid transparent',
-                    fontWeight: isActive ? 800 : 700,
+                    backgroundColor: isActive ? 'rgba(12, 20, 26, 0.12)' : 'transparent',
+                    borderLeft: isActive ? '3.5px solid var(--color-navy)' : '3.5px solid transparent',
+                    fontWeight: 800,
                     color: 'var(--color-navy)',
                     fontSize: '0.85rem',
                     letterSpacing: '0.04em',
@@ -306,10 +307,22 @@ export default function Navbar({ activePage, setActivePage }) {
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }, 100);
               }}
-              className="btn btn-primary"
-              style={{ width: '100%', marginTop: '0.75rem' }}
+              style={{
+                width: '100%',
+                marginTop: '0.75rem',
+                padding: '0.8rem 1rem',
+                backgroundColor: 'var(--color-navy)',
+                color: 'var(--color-lime)',
+                borderRadius: 'var(--radius-xs)',
+                fontWeight: 800,
+                fontSize: '0.85rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.5rem',
+              }}
             >
-              KONSULTASI GRATIS
+              <span>KONSULTASI GRATIS</span>
               <ArrowRight size={16} />
             </button>
           </div>

@@ -11,9 +11,9 @@ export const BRAND_INFO = {
   whatsappDisplay: "+62 812-3456-7890",
   address: "Indonesia (Remote-First Development Team)",
   socials: {
-    instagram: "https://instagram.com/dpsc.dev",
+    instagram: "https://www.instagram.com/dpsc.webdev/",
     tiktok: "https://tiktok.com/@dpsc.dev",
-    github: "https://github.com/dpsc-dev",
+    facebook: "https://facebook.com/dpsc.dev",
     linkedin: "https://linkedin.com/company/dpsc-creator"
   }
 };
@@ -173,6 +173,21 @@ export const PRICING_PACKAGES = [
 
 export const TEAM_MEMBERS = [
   {
+    name: "Darren",
+    role: "Project Manager (PM)",
+    specialty: "Project Management, Client Success, Agile Timeline",
+    bio: "Mengawal timeline proyek, koordinasi kebutuhan klien, serta memastikan setiap tahap pengembangan berjalan tepat waktu, terukur, dan transparan.",
+    avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
+    placeholderBg: "#DCE3E6",
+    initials: "DR",
+    socials: {
+      linkedin: "https://linkedin.com/in/darren-dpsc",
+      facebook: "https://facebook.com/darren",
+      instagram: "https://instagram.com/darren",
+      email: "mailto:darren@dpsc.dev"
+    }
+  },
+  {
     name: "Zahwan",
     role: "UI/UX Designer & Content Coordinator",
     specialty: "User Experience, Visual Geometry, Brand Identity",
@@ -182,7 +197,7 @@ export const TEAM_MEMBERS = [
     initials: "ZW",
     socials: {
       linkedin: "https://linkedin.com/in/zahwan-dpsc",
-      github: "https://github.com/zahwandev",
+      facebook: "https://facebook.com/zahwan",
       instagram: "https://instagram.com/zahwan",
       email: "mailto:zahwan@dpsc.dev"
     }
@@ -197,7 +212,7 @@ export const TEAM_MEMBERS = [
     initials: "HF",
     socials: {
       linkedin: "https://linkedin.com/in/hafiz-dpsc",
-      github: "https://github.com/hafizdevelo",
+      facebook: "https://facebook.com/hafiz",
       instagram: "https://instagram.com/hafiz",
       email: "mailto:hafiz@dpsc.dev"
     }
@@ -212,7 +227,7 @@ export const TEAM_MEMBERS = [
     initials: "FT",
     socials: {
       linkedin: "https://linkedin.com/in/fatur-dpsc",
-      github: "https://github.com/faturdev",
+      facebook: "https://facebook.com/fatur",
       instagram: "https://instagram.com/fatur",
       email: "mailto:fatur@dpsc.dev"
     }
@@ -223,6 +238,8 @@ export const PORTFOLIO_PROJECTS = [
   {
     id: "bem-fest",
     title: "Festival Musik & Expo Kampus",
+    year: "2024",
+    link: "",
     client: "BEM Universitas Nusantara",
     category: "Organisasi Kampus",
     categoryKey: "kampus",
@@ -237,6 +254,8 @@ export const PORTFOLIO_PROJECTS = [
   {
     id: "kopi-seduh",
     title: "Kopi Seduh Nusantara",
+    year: "2024",
+    link: "",
     client: "UMKM Roastery & Coffee Shop",
     category: "UMKM",
     categoryKey: "umkm",
@@ -251,6 +270,8 @@ export const PORTFOLIO_PROJECTS = [
   {
     id: "sinergi-logistik",
     title: "PT Sinergi Mandiri Logistik",
+    year: "2023",
+    link: "",
     client: "Instansi Ekspedisi Kargo",
     category: "Instansi & Bisnis",
     categoryKey: "instansi",
@@ -265,6 +286,8 @@ export const PORTFOLIO_PROJECTS = [
   {
     id: "aura-glow",
     title: "Aura Glow Natural Skincare",
+    year: "2023",
+    link: "",
     client: "Brand Perawatan Kulit Lokal",
     category: "UMKM",
     categoryKey: "umkm",
@@ -279,6 +302,8 @@ export const PORTFOLIO_PROJECTS = [
   {
     id: "himpunan-infor",
     title: "Portal Himpunan Mahasiswa IT",
+    year: "2024",
+    link: "",
     client: "Himpunan Mahasiswa Informatika",
     category: "Organisasi Kampus",
     categoryKey: "kampus",
@@ -293,6 +318,8 @@ export const PORTFOLIO_PROJECTS = [
   {
     id: "dr-hendra",
     title: "Personal Branding Dr. Hendra Pratama",
+    year: "2023",
+    link: "",
     client: "Spesialis Bedah & Konsultan Kesehatan",
     category: "Personal Branding",
     categoryKey: "personal",
@@ -307,6 +334,8 @@ export const PORTFOLIO_PROJECTS = [
   {
     id: "apex-streetwear",
     title: "Apex Urban Apparel",
+    year: "2024",
+    link: "",
     client: "Brand Fashion & Clothing Line",
     category: "UMKM",
     categoryKey: "umkm",
@@ -321,6 +350,8 @@ export const PORTFOLIO_PROJECTS = [
   {
     id: "lestari-furniture",
     title: "Lestari Jati Living",
+    year: "2022",
+    link: "",
     client: "Produsen Mebel Kayu Ekspor",
     category: "Instansi & Bisnis",
     categoryKey: "instansi",

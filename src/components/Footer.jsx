@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowUp, MessageCircle } from 'lucide-react';
-import { InstagramIcon, GithubIcon, LinkedinIcon } from './SocialIcons';
+import { InstagramIcon, FacebookIcon, LinkedinIcon } from './SocialIcons';
 import { BRAND_INFO } from '../data/contentData';
 
 export default function Footer({ onNavClick, onOpenPortfolio }) {
@@ -36,8 +36,8 @@ export default function Footer({ onNavClick, onOpenPortfolio }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
               <div
                 style={{
-                  width: '36px',
-                  height: '36px',
+                  width: '38px',
+                  height: '38px',
                   borderRadius: '6px',
                   overflow: 'hidden',
                   backgroundColor: 'var(--color-lime)',
@@ -48,7 +48,7 @@ export default function Footer({ onNavClick, onOpenPortfolio }) {
                   flexShrink: 0,
                 }}
               >
-                <img src="/dpsc-logo.png" alt="DPS'C" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img src="/dpsc-logo-square.png" alt="DPS'C" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
               <div>
                 <span style={{ fontFamily: 'var(--font-heading)', fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-navy)', letterSpacing: '-0.02em' }}>
@@ -85,7 +85,7 @@ export default function Footer({ onNavClick, onOpenPortfolio }) {
               </a>
 
               <a
-                href={BRAND_INFO.socials.github}
+                href={BRAND_INFO.socials.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -99,9 +99,9 @@ export default function Footer({ onNavClick, onOpenPortfolio }) {
                   justifyContent: 'center',
                   color: 'var(--color-navy)',
                 }}
-                title="GitHub DPS'C"
+                title="Facebook DPS'C"
               >
-                <GithubIcon size={16} />
+                <FacebookIcon size={16} />
               </a>
 
               <a
@@ -133,18 +133,13 @@ export default function Footer({ onNavClick, onOpenPortfolio }) {
             </h4>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.85rem' }}>
               <li>
-                <button onClick={() => onNavClick('layanan')} style={{ color: 'var(--color-text-secondary)', textAlign: 'left' }}>
-                  Layanan Rekayasa Web
+                <button onClick={() => onNavClick('harga')} style={{ color: 'var(--color-text-secondary)', textAlign: 'left' }}>
+                  Paket Pilihan Investasi
                 </button>
               </li>
               <li>
                 <button onClick={onOpenPortfolio} style={{ color: 'var(--color-navy)', fontWeight: 750, textAlign: 'left' }}>
                   Lihat Semua Portofolio
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onNavClick('harga')} style={{ color: 'var(--color-text-secondary)', textAlign: 'left' }}>
-                  Paket Pilihan Investasi
                 </button>
               </li>
               <li>

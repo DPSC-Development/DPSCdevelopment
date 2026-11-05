@@ -1,10 +1,8 @@
-import React, { useState } from 'react';
-import { MessageCircle, X } from 'lucide-react';
+import React from 'react';
+import { MessageCircle } from 'lucide-react';
 import { BRAND_INFO } from '../data/contentData';
 
 export default function FloatingWhatsApp() {
-  const [showTooltip, setShowTooltip] = useState(true);
-
   const handleClick = () => {
     const message = encodeURIComponent("Halo tim DPS'C! Saya tertarik untuk konsultasi pembuatan website.");
     window.open(`https://wa.me/${BRAND_INFO.whatsappNumber}?text=${message}`, '_blank');
@@ -17,50 +15,8 @@ export default function FloatingWhatsApp() {
         bottom: '24px',
         right: '24px',
         zIndex: 90,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'flex-end',
-        gap: '8px',
       }}
     >
-      {/* Friendly Bubble Tooltip */}
-      {showTooltip && (
-        <div
-          style={{
-            backgroundColor: 'var(--color-surface)',
-            color: 'var(--color-navy)',
-            padding: '0.65rem 0.95rem',
-            borderRadius: 'var(--radius-md)',
-            boxShadow: 'var(--shadow-lg)',
-            border: '1.5px solid var(--color-border)',
-            maxWidth: '220px',
-            fontSize: '0.8rem',
-            lineHeight: 1.45,
-            fontWeight: 600,
-            position: 'relative',
-            animation: 'fadeIn 0.3s ease',
-          }}
-        >
-          <button
-            onClick={() => setShowTooltip(false)}
-            style={{
-              position: 'absolute',
-              top: '4px',
-              right: '4px',
-              color: 'var(--color-text-secondary)',
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              padding: '2px',
-            }}
-            aria-label="Tutup pesan"
-          >
-            <X size={13} />
-          </button>
-          👋 <span>Halo! Butuh konsultasi cepat? Chat tim DPS'C langsung di WhatsApp.</span>
-        </div>
-      )}
-
       {/* Pulsing Floating Button */}
       <button
         onClick={handleClick}
