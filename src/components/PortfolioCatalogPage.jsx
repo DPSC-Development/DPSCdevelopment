@@ -1,96 +1,28 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronUp } from 'lucide-react';
 import Reveal from './Reveal';
 import PortfolioCard from './PortfolioCard';
+import { PORTFOLIO_CATEGORIES, PORTFOLIO_PROJECTS } from '../data/contentData';
+
+const INITIAL_PORTFOLIO_LIMIT = 9;
 
 export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProject }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [showAll, setShowAll] = useState(false);
 
-  const stats = [
-    { number: 'Teruji', label: 'Solusi Digital Terverifikasi' },
-    { number: '99.4%', label: 'Client Satisfaction Index' },
-    { number: '4.9 / 5.0', label: 'Rata-rata Rating Klien' },
-    { number: '100%', label: 'On-Time Milestones Delivered' },
-  ];
-
-  const categories = [
-    { key: 'all', label: 'SEMUA PROYEK' },
-    { key: 'kampus', label: 'ORGANISASI KAMPUS' },
-    { key: 'umkm', label: 'UMKM & KATALOG' },
-    { key: 'instansi', label: 'COMPANY PROFILE & INSTANSI' },
-    { key: 'sistem', label: 'WEB APP & SISTEM' },
-  ];
-
-  const catalogProjects = [
-    {
-      id: 'simfoni-kampus',
-      categoryKey: 'kampus',
-      title: 'SIMFONI KAMPUS 2026',
-      categoryLabel: 'Website Event & Organisasi Kampus',
-      image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80',
-      link: '',
-    },
-    {
-      id: 'artisan-woodcraft',
-      categoryKey: 'umkm',
-      title: 'ARTISAN WOODCRAFT',
-      categoryLabel: 'Website Katalog & Showroom UMKM',
-      image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80',
-      link: '',
-    },
-    {
-      id: 'dinas-inovasi',
-      categoryKey: 'instansi',
-      title: 'DINAS INOVASI DAERAH',
-      categoryLabel: 'Website Company Profile & Instansi',
-      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
-      link: '',
-    },
-    {
-      id: 'kedai-kopi',
-      categoryKey: 'umkm',
-      title: 'KEDAI KOPI KILAT',
-      categoryLabel: 'Website Landing Page UMKM',
-      image: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80',
-      link: '',
-    },
-    {
-      id: 'bem-teknik',
-      categoryKey: 'kampus',
-      title: 'BEM FAKULTAS TEKNIK',
-      categoryLabel: 'Website Portal Organisasi Kampus',
-      image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80',
-      link: '',
-    },
-    {
-      id: 'nexa-studio',
-      categoryKey: 'instansi',
-      title: 'NEXA STUDIO ARCHITECTURE',
-      categoryLabel: 'Website Portofolio & Company Profile',
-      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-      link: '',
-    },
-    {
-      id: 'logistic-tracker',
-      categoryKey: 'sistem',
-      title: 'LOGISTIC TRACKER',
-      categoryLabel: 'Website Sistem & Web App Korporat',
-      image: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=80',
-      link: '',
-    },
-    {
-      id: 'pesta-wirausaha',
-      categoryKey: 'kampus',
-      title: 'PESTA WIRAUSAHA MUDA',
-      categoryLabel: 'Website Acara & Pendaftaran Kampus',
-      image: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80',
-      link: '',
-    },
-  ];
-
-  const filteredProjects = catalogProjects.filter(
+  const filteredProjects = PORTFOLIO_PROJECTS.filter(
     (p) => selectedCategory === 'all' || p.categoryKey === selectedCategory
   );
+  const hasMoreProjects = filteredProjects.length > INITIAL_PORTFOLIO_LIMIT;
+  const visibleProjects =
+    hasMoreProjects && !showAll
+      ? filteredProjects.slice(0, INITIAL_PORTFOLIO_LIMIT)
+      : filteredProjects;
+
+  const handleSelectCategory = (key) => {
+    setSelectedCategory(key);
+    setShowAll(false);
+  };
 
   return (
     <div>
@@ -217,134 +149,117 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
       </section>
 
       {/* Catalog Content Body */}
-      <section style={{ paddingTop: '3.5rem', paddingBottom: '5rem', backgroundColor: 'var(--color-bg)' }}>
+      <section style={{ paddingTop: '2.75rem', paddingBottom: '5rem', backgroundColor: 'var(--color-bg)' }}>
         <div className="container">
-          {/* 4 Metrics Cards Grid */}
-          <div
-            className="portfolio-stats-grid"
-            style={{
-              display: 'grid',
-              gap: '1.25rem',
-              marginBottom: '3.25rem',
-            }}
-          >
-            {stats.map((s, idx) => (
-              <Reveal key={idx} delay={idx * 75} style={{ height: '100%' }}>
-                <div
-                  style={{
-                    height: '100%',
-                    backgroundColor: 'var(--color-surface)',
-                    border: '1.5px solid var(--color-border)',
-                    borderRadius: 'var(--radius-md)',
-                    padding: '1.45rem',
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    justifyContent: 'space-between',
-                    gap: '0.75rem',
-                  }}
-                >
-                  <div>
-                    <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2.15rem', fontWeight: 800, color: 'var(--color-navy)', lineHeight: 1, marginBottom: '0.45rem' }}>
-                      {s.number}
-                    </div>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--color-text-secondary)' }}>
-                      {s.label}
-                    </div>
-                  </div>
-
-                  <div
-                    style={{
-                      width: '28px',
-                      height: '28px',
-                      borderRadius: '6px',
-                      backgroundColor: 'var(--color-lime)',
-                      border: '1px solid var(--color-navy)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: 'var(--color-navy)',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <Zap size={14} />
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
           {/* Category Filter Bar */}
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'flex-end',
-              justifyContent: 'space-between',
-              gap: '1rem',
-              marginBottom: '2.25rem',
-            }}
-          >
-            <div>
-              <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-navy)', textTransform: 'uppercase', marginBottom: '0.75rem', letterSpacing: '0.04em' }}>
-                KATEGORI REKAYASA WEB:
-              </div>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                {categories.map((c) => {
-                  const isActive = selectedCategory === c.key;
-                  return (
-                    <button
-                      key={c.key}
-                      onClick={() => setSelectedCategory(c.key)}
-                      style={{
-                        padding: '0.55rem 1rem',
-                        fontSize: '0.78rem',
-                        fontWeight: 750,
-                        borderRadius: 'var(--radius-xs)',
-                        letterSpacing: '0.04em',
-                        backgroundColor: isActive ? 'var(--color-navy)' : 'var(--color-surface)',
-                        color: isActive ? '#FFFFFF' : 'var(--color-navy)',
-                        border: isActive ? '1.5px solid var(--color-navy)' : '1px solid var(--color-border)',
-                        transition: 'all 0.15s ease',
-                      }}
-                    >
-                      {c.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
+          <Reveal>
             <div
               style={{
-                fontSize: '0.78rem',
-                fontWeight: 700,
-                color: 'var(--color-text-secondary)',
-                padding: '0.4rem 0.75rem',
-                backgroundColor: 'var(--color-surface)',
-                border: '1px solid var(--color-border)',
-                borderRadius: 'var(--radius-xs)',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'flex-end',
+                justifyContent: 'space-between',
+                gap: '1.25rem',
+                paddingBottom: '1.5rem',
+                marginBottom: '2.25rem',
+                borderBottom: '1px solid var(--color-border)',
               }}
             >
-              {filteredProjects.length} Proyek Ditampilkan
-            </div>
-          </div>
+              <div>
+                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-navy)', textTransform: 'uppercase', marginBottom: '0.75rem', letterSpacing: '0.04em' }}>
+                  KATEGORI PROYEK:
+                </div>
 
-        {/* 3-Column Project Grid Cards: Nama Web/Perusahaan & Kategori */}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                  {PORTFOLIO_CATEGORIES.map((c) => {
+                    const isActive = selectedCategory === c.key;
+                    return (
+                      <button
+                        key={c.key}
+                        onClick={() => handleSelectCategory(c.key)}
+                        style={{
+                          padding: '0.55rem 1rem',
+                          fontSize: '0.78rem',
+                          fontWeight: 750,
+                          borderRadius: 'var(--radius-xs)',
+                          letterSpacing: '0.04em',
+                          backgroundColor: isActive ? 'var(--color-navy)' : 'var(--color-surface)',
+                          color: isActive ? '#FFFFFF' : 'var(--color-navy)',
+                          border: isActive ? '1.5px solid var(--color-navy)' : '1px solid var(--color-border)',
+                          transition: 'all 0.15s ease',
+                        }}
+                      >
+                        {c.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div
+                style={{
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  color: 'var(--color-text-secondary)',
+                  padding: '0.45rem 0.85rem',
+                  backgroundColor: 'var(--color-surface)',
+                  border: '1px solid var(--color-border)',
+                  borderRadius: 'var(--radius-xs)',
+                }}
+              >
+                {hasMoreProjects && !showAll
+                  ? `${visibleProjects.length} dari ${filteredProjects.length} Proyek Ditampilkan`
+                  : `${filteredProjects.length} Proyek Ditampilkan`}
+              </div>
+            </div>
+          </Reveal>
+
+        {/* 3-Column Project Grid Cards: Nama Web/Perusahaan & Kategori (Maks 9 Awal) */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
             gap: '1.75rem',
-            marginBottom: '4rem',
+            marginBottom: hasMoreProjects ? '2.25rem' : '4rem',
           }}
         >
-          {filteredProjects.map((p, idx) => (
+          {visibleProjects.map((p, idx) => (
             <Reveal key={p.id} delay={(idx % 3) * 85} style={{ height: '100%' }}>
               <PortfolioCard project={p} />
             </Reveal>
           ))}
         </div>
+
+        {/* Tombol Lihat Semua jika proyek > 9 */}
+        {hasMoreProjects && (
+          <Reveal delay={80}>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '4rem' }}>
+              <button
+                onClick={() => setShowAll((prev) => !prev)}
+                className="btn btn-outline"
+                style={{
+                  padding: '0.85rem 1.85rem',
+                  fontSize: '0.88rem',
+                  fontWeight: 800,
+                  borderColor: 'var(--color-navy)',
+                  letterSpacing: '0.03em',
+                }}
+              >
+                {showAll ? (
+                  <>
+                    <span>TAMPILKAN LEBIH SEDIKIT</span>
+                    <ChevronUp size={17} />
+                  </>
+                ) : (
+                  <>
+                    <span>LIHAT SEMUA PORTOFOLIO ({filteredProjects.length})</span>
+                    <ChevronDown size={17} />
+                  </>
+                )}
+              </button>
+            </div>
+          </Reveal>
+        )}
 
         {/* Big Dark CTA Banner matching Reference */}
         <Reveal delay={100}>
@@ -423,22 +338,6 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
         </Reveal>
         </div>
       </section>
-
-      <style>{`
-        .portfolio-stats-grid {
-          grid-template-columns: 1fr;
-        }
-        @media (min-width: 600px) {
-          .portfolio-stats-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-        }
-        @media (min-width: 1024px) {
-          .portfolio-stats-grid {
-            grid-template-columns: repeat(4, 1fr);
-          }
-        }
-      `}</style>
     </div>
   );
 }

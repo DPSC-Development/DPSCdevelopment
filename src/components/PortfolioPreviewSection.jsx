@@ -2,31 +2,10 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import Reveal from './Reveal';
 import PortfolioCard from './PortfolioCard';
+import { PORTFOLIO_PROJECTS } from '../data/contentData';
 
 export default function PortfolioPreviewSection({ onOpenAllPortfolio }) {
-  const previewProjects = [
-    {
-      id: 'bem-fest',
-      title: 'HIMPUNAN MAHASISWA DIGITAL',
-      categoryLabel: 'Website Organisasi Kampus',
-      image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80',
-      link: '',
-    },
-    {
-      id: 'kopi-seduh',
-      title: 'KOPI KARYA UMKM',
-      categoryLabel: 'Website Katalog Produk UMKM',
-      image: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80',
-      link: '',
-    },
-    {
-      id: 'sinergi-logistik',
-      title: 'LOGISTIC CONNECT PROFILE',
-      categoryLabel: 'Website Company Profile & Korporat',
-      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
-      link: '',
-    },
-  ];
+  const previewProjects = PORTFOLIO_PROJECTS.filter((p) => p.featured);
 
   return (
     <section id="portofolio-preview" className="section-padding" style={{ backgroundColor: 'var(--color-surface)', borderBottom: '1px solid var(--color-border)' }}>
