@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, MessageCircle } from 'lucide-react';
+import { ArrowUp, MessageCircle, Mail } from 'lucide-react';
 import { InstagramIcon, FacebookIcon, LinkedinIcon } from './SocialIcons';
 import { BRAND_INFO } from '../data/contentData';
 
@@ -167,8 +167,18 @@ export default function Footer({ onNavClick, onOpenPortfolio }) {
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
               <div>
-                <a href={`mailto:${BRAND_INFO.email}`} style={{ color: 'var(--color-navy)', fontWeight: 700 }}>
-                  ✉️ {BRAND_INFO.email}
+                <a
+                  href={`mailto:${BRAND_INFO.email}`}
+                  style={{
+                    color: 'var(--color-navy)',
+                    fontWeight: 700,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.45rem',
+                  }}
+                >
+                  <Mail size={16} />
+                  <span>{BRAND_INFO.email}</span>
                 </a>
               </div>
               <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.825rem', lineHeight: 1.5 }}>

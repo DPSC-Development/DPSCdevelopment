@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, ExternalLink, Check, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink, Check, Zap } from 'lucide-react';
 import Reveal from './Reveal';
 
 export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProject }) {
@@ -87,182 +87,247 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
     },
   ];
 
-  const workflowSteps = [
-    {
-      num: '01',
-      title: 'DISKUSI & BRIEF',
-      desc: 'Pembahasan sasaran bisnis, identifikasi target audiens, penetapan batasan teknis, serta penyusunan timeline pengerjaan yang transparan dan terukur.',
-      duration: 'DURASI: 1 - 2 HARI KERJA',
-    },
-    {
-      num: '02',
-      title: 'WIREFRAME & DESAIN',
-      desc: 'Pembuatan arsitektur informasi, wireframing komponen, serta desain interaktif modern dengan fokus pada kemudahan navigasi pengguna.',
-      duration: 'DURASI: 3 - 5 HARI KERJA',
-    },
-    {
-      num: '03',
-      title: 'DEVELOPMENT CEPAT',
-      desc: 'Pengkodean sistem arsitektur dengan stack modern. Klien mendapatkan tautan staging langsung untuk memantau progres harian secara nyata.',
-      duration: 'DURASI: 5 - 10 HARI KERJA',
-    },
-    {
-      num: '04',
-      title: 'QA & DEPLOYMENT',
-      desc: 'Uji performa lintas perangkat, optimasi SEO dasar, skenario stress-server pada waktu puncak, dokumentasi admin, dan pendampingan rilis.',
-      duration: 'DURASI: 2 - 3 HARI KERJA',
-    },
-  ];
-
   const filteredProjects = catalogProjects.filter(
     (p) => selectedCategory === 'all' || p.categoryKey === selectedCategory
   );
 
   return (
-    <div style={{ paddingTop: '2.5rem', paddingBottom: '5rem', backgroundColor: 'var(--color-bg)' }}>
-      <div className="container">
-        {/* Top Header Section matching Reference */}
+    <div>
+      {/* Dedicated Portfolio Hero Section matching Beranda Aesthetic */}
+      <section
+        style={{
+          position: 'relative',
+          overflow: 'hidden',
+          backgroundColor: 'var(--color-surface)',
+          borderBottom: '1px solid var(--color-border)',
+          paddingTop: '2rem',
+          paddingBottom: 'clamp(3.25rem, 6vw, 4.75rem)',
+        }}
+      >
+        {/* Subtle Architectural Grid Background */}
         <div
+          aria-hidden="true"
           style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'flex-start',
-            justifyContent: 'space-between',
-            gap: '2rem',
-            marginBottom: '3rem',
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: `
+              linear-gradient(to right, rgba(12, 20, 26, 0.04) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(12, 20, 26, 0.04) 1px, transparent 1px)
+            `,
+            backgroundSize: '48px 48px',
+            maskImage: 'radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%)',
+            pointerEvents: 'none',
           }}
-        >
-          <Reveal style={{ maxWidth: '680px' }}>
-            <h1
+        />
+
+        {/* Subtle Ambient Lime Glow */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            top: '54%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: 'min(640px, 88vw)',
+            height: '260px',
+            background: 'radial-gradient(circle, rgba(217, 218, 22, 0.13) 0%, rgba(217, 218, 22, 0) 70%)',
+            pointerEvents: 'none',
+          }}
+        />
+
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
+          {/* Compact Top Back Navigation */}
+          <div style={{ marginBottom: '2rem' }}>
+            <button
+              onClick={onBackToHome}
               style={{
-                fontSize: 'clamp(2.5rem, 4.5vw, 3.8rem)',
-                fontWeight: 800,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                padding: '0.45rem 0.9rem',
+                borderRadius: 'var(--radius-xs)',
+                backgroundColor: 'var(--color-bg)',
+                border: '1px solid var(--color-border)',
+                fontSize: '0.78rem',
+                fontWeight: 750,
                 color: 'var(--color-navy)',
-                lineHeight: 1.12,
-                letterSpacing: '-0.035em',
-                marginBottom: '1.25rem',
-                textTransform: 'uppercase',
+                transition: 'all 0.15s ease',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = 'var(--color-navy)';
+                e.currentTarget.style.backgroundColor = 'var(--color-lime-light)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = 'var(--color-border)';
+                e.currentTarget.style.backgroundColor = 'var(--color-bg)';
               }}
             >
-              GALERI KARYA &amp;{' '}
-              <span className="highlight-lime" style={{ margin: '0.1rem 0' }}>
-                PORTOFOLIO
-              </span><br />
-              DPS'C
-            </h1>
+              <ArrowLeft size={14} />
+              <span>Kembali ke Beranda</span>
+            </button>
+          </div>
 
-            <p style={{ fontSize: '1rem', color: 'var(--color-text-secondary)', lineHeight: 1.65 }}>
-              Jelajahi berbagai solusi digital presisi tinggi yang telah kami rancang dan bangun untuk organisasi kampus, UMKM, instansi pemerintah, dan personal branding modern.
-            </p>
-          </Reveal>
-
-          {/* Right box matching reference */}
-          <Reveal delay={100}>
-            <div
-              style={{
-                backgroundColor: 'var(--color-surface)',
-                border: '1.5px solid var(--color-border)',
-                borderRadius: 'var(--radius-md)',
-                padding: '1.25rem 1.5rem',
-                maxWidth: '320px',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-                <div style={{ width: '8px', height: '8px', borderRadius: '2px', backgroundColor: 'var(--color-lime)' }} />
-                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-navy)', textTransform: 'uppercase' }}>
-                  SKOR KECEPATAN TINGGI
-                </span>
-              </div>
-              <p style={{ fontSize: '0.825rem', color: 'var(--color-text-secondary)', lineHeight: 1.5 }}>
-                Zero latency, responsive, modern tech stack.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* 4 Metrics Cards Grid matching Reference */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: '1.25rem',
-            marginBottom: '3.5rem',
-          }}
-        >
-          {stats.map((s, idx) => (
-            <Reveal key={idx} delay={idx * 75} style={{ height: '100%' }}>
-              <div
+          {/* Centered Hero Headline & Description */}
+          <div style={{ maxWidth: '820px', margin: '0 auto', textAlign: 'center' }}>
+            <Reveal delay={0}>
+              <h1
                 style={{
-                  height: '100%',
-                  backgroundColor: 'var(--color-surface)',
-                  border: '1.5px solid var(--color-border)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '1.5rem',
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  justifyContent: 'space-between',
+                  fontSize: 'clamp(2.15rem, 5vw, 3.75rem)',
+                  fontWeight: 800,
+                  color: 'var(--color-navy)',
+                  lineHeight: 1.2,
+                  letterSpacing: '-0.035em',
+                  marginBottom: '1.35rem',
+                  textTransform: 'uppercase',
                 }}
               >
-                <div>
-                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2.25rem', fontWeight: 800, color: 'var(--color-navy)', lineHeight: 1, marginBottom: '0.45rem' }}>
-                    {s.number}
-                  </div>
-                  <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--color-text-secondary)' }}>
-                    {s.label}
-                  </div>
-                </div>
+                <span
+                  className="highlight-lime"
+                  style={{
+                    marginBottom: '0.35rem',
+                    padding: '0.06em 0.42em',
+                    border: '2px solid var(--color-navy)',
+                    boxShadow: '4px 4px 0 var(--color-navy)',
+                  }}
+                >
+                  PORTOFOLIO
+                </span>
+                <br />
+                PROYEK DIGITAL DPS'C
+              </h1>
+            </Reveal>
 
+            <Reveal delay={90}>
+              <p
+                style={{
+                  fontSize: 'clamp(0.98rem, 1.35vw, 1.08rem)',
+                  color: 'var(--color-text-secondary)',
+                  lineHeight: 1.7,
+                  maxWidth: '620px',
+                  margin: '0 auto',
+                }}
+              >
+                Jelajahi berbagai solusi digital presisi tinggi yang telah kami rancang dan bangun untuk organisasi kampus, UMKM, instansi pemerintah, dan personal branding modern.
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Catalog Content Body */}
+      <section style={{ paddingTop: '3.5rem', paddingBottom: '5rem', backgroundColor: 'var(--color-bg)' }}>
+        <div className="container">
+          {/* 4 Metrics Cards Grid */}
+          <div
+            className="portfolio-stats-grid"
+            style={{
+              display: 'grid',
+              gap: '1.25rem',
+              marginBottom: '3.25rem',
+            }}
+          >
+            {stats.map((s, idx) => (
+              <Reveal key={idx} delay={idx * 75} style={{ height: '100%' }}>
                 <div
                   style={{
-                    width: '28px',
-                    height: '28px',
-                    borderRadius: '6px',
-                    backgroundColor: 'var(--color-lime)',
-                    border: '1px solid var(--color-navy)',
+                    height: '100%',
+                    backgroundColor: 'var(--color-surface)',
+                    border: '1.5px solid var(--color-border)',
+                    borderRadius: 'var(--radius-md)',
+                    padding: '1.45rem',
                     display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'var(--color-navy)',
+                    alignItems: 'flex-start',
+                    justifyContent: 'space-between',
+                    gap: '0.75rem',
                   }}
                 >
-                  <Zap size={14} />
+                  <div>
+                    <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2.15rem', fontWeight: 800, color: 'var(--color-navy)', lineHeight: 1, marginBottom: '0.45rem' }}>
+                      {s.number}
+                    </div>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--color-text-secondary)' }}>
+                      {s.label}
+                    </div>
+                  </div>
+
+                  <div
+                    style={{
+                      width: '28px',
+                      height: '28px',
+                      borderRadius: '6px',
+                      backgroundColor: 'var(--color-lime)',
+                      border: '1px solid var(--color-navy)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: 'var(--color-navy)',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Zap size={14} />
+                  </div>
                 </div>
+              </Reveal>
+            ))}
+          </div>
+
+          {/* Category Filter Bar */}
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'flex-end',
+              justifyContent: 'space-between',
+              gap: '1rem',
+              marginBottom: '2.25rem',
+            }}
+          >
+            <div>
+              <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-navy)', textTransform: 'uppercase', marginBottom: '0.75rem', letterSpacing: '0.04em' }}>
+                KATEGORI REKAYASA WEB:
               </div>
-            </Reveal>
-          ))}
-        </div>
 
-        {/* Category Filter Tabs matching Reference */}
-        <div style={{ marginBottom: '2.5rem' }}>
-          <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-navy)', textTransform: 'uppercase', marginBottom: '0.85rem', letterSpacing: '0.04em' }}>
-            KATEGORI REKAYASA WEB:
-          </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                {categories.map((c) => {
+                  const isActive = selectedCategory === c.key;
+                  return (
+                    <button
+                      key={c.key}
+                      onClick={() => setSelectedCategory(c.key)}
+                      style={{
+                        padding: '0.55rem 1rem',
+                        fontSize: '0.78rem',
+                        fontWeight: 750,
+                        borderRadius: 'var(--radius-xs)',
+                        letterSpacing: '0.04em',
+                        backgroundColor: isActive ? 'var(--color-navy)' : 'var(--color-surface)',
+                        color: isActive ? '#FFFFFF' : 'var(--color-navy)',
+                        border: isActive ? '1.5px solid var(--color-navy)' : '1px solid var(--color-border)',
+                        transition: 'all 0.15s ease',
+                      }}
+                    >
+                      {c.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-            {categories.map((c) => {
-              const isActive = selectedCategory === c.key;
-              return (
-                <button
-                  key={c.key}
-                  onClick={() => setSelectedCategory(c.key)}
-                  style={{
-                    padding: '0.55rem 1rem',
-                    fontSize: '0.78rem',
-                    fontWeight: 750,
-                    borderRadius: 'var(--radius-xs)',
-                    letterSpacing: '0.04em',
-                    backgroundColor: isActive ? 'var(--color-navy)' : 'var(--color-surface)',
-                    color: isActive ? '#FFFFFF' : 'var(--color-navy)',
-                    border: isActive ? '1.5px solid var(--color-navy)' : '1px solid var(--color-border)',
-                    transition: 'all 0.15s ease',
-                  }}
-                >
-                  {c.label}
-                </button>
-              );
-            })}
+            <div
+              style={{
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                color: 'var(--color-text-secondary)',
+                padding: '0.4rem 0.75rem',
+                backgroundColor: 'var(--color-surface)',
+                border: '1px solid var(--color-border)',
+                borderRadius: 'var(--radius-xs)',
+              }}
+            >
+              {filteredProjects.length} Karya Ditampilkan
+            </div>
           </div>
-        </div>
 
         {/* 3-Column Project Grid Cards: HANYA JUDUL, TAHUN, DAN GAMBAR */}
         <div
@@ -270,7 +335,7 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
             gap: '1.75rem',
-            marginBottom: '5rem',
+            marginBottom: '4rem',
           }}
         >
           {filteredProjects.map((p, idx) => {
@@ -364,66 +429,6 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
           })}
         </div>
 
-        {/* Workflow Section matching Reference (ALUR KERJA PRESISI DPS'C) */}
-        <div style={{ marginBottom: '5.5rem' }}>
-          <Reveal>
-            <div style={{ marginBottom: '2.5rem' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-text-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', marginBottom: '0.45rem' }}>
-                STANDAR REKAYASA PRESISI
-              </span>
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '1.5rem' }}>
-                <h2 style={{ fontSize: 'clamp(2rem, 3.8vw, 2.75rem)', color: 'var(--color-navy)', textTransform: 'uppercase', lineHeight: 1.15 }}>
-                  ALUR KERJA PRESISI DPS'C
-                </h2>
-                <p style={{ maxWidth: '440px', color: 'var(--color-text-secondary)', fontSize: '0.925rem', lineHeight: 1.6 }}>
-                  Bagaimana kami mengeksekusi spesifikasi web menjadi solusi yang tangkas, terukur, dan bebas drama teknis dalam 4 tahap terukur.
-                </p>
-              </div>
-            </div>
-          </Reveal>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-              gap: '1.5rem',
-            }}
-          >
-            {workflowSteps.map((step, idx) => (
-              <Reveal key={step.num} delay={idx * 85} style={{ height: '100%' }}>
-                <div
-                  style={{
-                    height: '100%',
-                    backgroundColor: 'var(--color-surface)',
-                    border: '1.5px solid var(--color-border)',
-                    borderRadius: 'var(--radius-md)',
-                    padding: '1.75rem',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                  }}
-                >
-                  <div>
-                    <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2.5rem', fontWeight: 800, color: 'var(--color-lime)', lineHeight: 1, marginBottom: '1.25rem' }}>
-                      {step.num}
-                    </div>
-                    <h3 style={{ fontSize: '1.15rem', color: 'var(--color-navy)', textTransform: 'uppercase', marginBottom: '0.85rem' }}>
-                      {step.title}
-                    </h3>
-                    <p style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', lineHeight: 1.6, marginBottom: '1.75rem' }}>
-                      {step.desc}
-                    </p>
-                  </div>
-
-                  <div style={{ paddingTop: '0.85rem', borderTop: '1px solid var(--color-border)', fontSize: '0.68rem', fontWeight: 800, color: 'var(--color-navy)', letterSpacing: '0.04em' }}>
-                    {step.duration}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-
         {/* Big Dark CTA Banner matching Reference */}
         <Reveal delay={100}>
           <div
@@ -466,7 +471,7 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', fontSize: '0.85rem', fontWeight: 650, color: '#E2E8F0' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                 <Check size={16} color="var(--color-lime)" strokeWidth={3} />
-                <span>Tanpa komitmen awal</span>
+                <span>Diskusi konsep fleksibel</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                 <Check size={16} color="var(--color-lime)" strokeWidth={3} />
@@ -499,7 +504,24 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
           </div>
           </div>
         </Reveal>
-      </div>
+        </div>
+      </section>
+
+      <style>{`
+        .portfolio-stats-grid {
+          grid-template-columns: 1fr;
+        }
+        @media (min-width: 600px) {
+          .portfolio-stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+        @media (min-width: 1024px) {
+          .portfolio-stats-grid {
+            grid-template-columns: repeat(4, 1fr);
+          }
+        }
+      `}</style>
     </div>
   );
 }
