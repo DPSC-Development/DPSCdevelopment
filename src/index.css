@@ -336,4 +336,109 @@ input, textarea, select {
     transform: none !important;
     transition: none !important;
   }
+  .portfolio-card,
+  .portfolio-card-img,
+  .portfolio-card-meta {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Shared Portfolio Card & Hover Animations */
+.portfolio-card {
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.22s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-navy);
+  box-shadow: 0 14px 30px rgba(12, 20, 26, 0.11), 0 4px 0 var(--color-lime);
+}
+
+.portfolio-card-media {
+  position: relative;
+  height: 230px;
+  background-color: #EAECE6;
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.portfolio-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio-card:hover .portfolio-card-img {
+  transform: scale(1.06);
+}
+
+.portfolio-card-link {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: rgba(12, 20, 26, 0.85);
+  color: #FFFFFF;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.portfolio-card:hover .portfolio-card-link {
+  background-color: var(--color-lime);
+  color: var(--color-navy);
+}
+
+.portfolio-card-body {
+  padding: 1.35rem 1.5rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+  flex: 1;
+}
+
+.portfolio-card-title {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  text-transform: uppercase;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.portfolio-card-meta {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 0.3rem 0.68rem;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.portfolio-card:hover .portfolio-card-meta {
+  background-color: var(--color-lime-light);
+  border-color: rgba(12, 20, 26, 0.25);
+  color: var(--color-navy);
 }

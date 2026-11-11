@@ -1,27 +1,28 @@
 import React from 'react';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Reveal from './Reveal';
+import PortfolioCard from './PortfolioCard';
 
 export default function PortfolioPreviewSection({ onOpenAllPortfolio }) {
   const previewProjects = [
     {
       id: 'bem-fest',
       title: 'HIMPUNAN MAHASISWA DIGITAL',
-      year: '2024',
+      categoryLabel: 'Website Organisasi Kampus',
       image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80',
       link: '',
     },
     {
       id: 'kopi-seduh',
       title: 'KOPI KARYA UMKM',
-      year: '2024',
+      categoryLabel: 'Website Katalog Produk UMKM',
       image: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80',
       link: '',
     },
     {
       id: 'sinergi-logistik',
       title: 'LOGISTIC CONNECT PROFILE',
-      year: '2023',
+      categoryLabel: 'Website Company Profile & Korporat',
       image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
       link: '',
     },
@@ -57,7 +58,7 @@ export default function PortfolioPreviewSection({ onOpenAllPortfolio }) {
           </Reveal>
         </div>
 
-        {/* Portfolio Cards Grid: Hanya Judul, Tahun, dan Gambar */}
+        {/* Portfolio Cards Grid: Nama Web/Perusahaan & Kategori */}
         <div
           style={{
             display: 'grid',
@@ -66,99 +67,11 @@ export default function PortfolioPreviewSection({ onOpenAllPortfolio }) {
             marginBottom: '3.5rem',
           }}
         >
-          {previewProjects.map((p, idx) => {
-            const CardInner = (
-              <div
-                className="card"
-                style={{
-                  padding: 0,
-                  overflow: 'hidden',
-                  backgroundColor: 'var(--color-surface)',
-                  border: '1.5px solid var(--color-border)',
-                  borderRadius: 'var(--radius-md)',
-                  transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                  cursor: p.link ? 'pointer' : 'default',
-                  height: '100%',
-                }}
-              >
-                {/* Gambar */}
-                <div style={{ position: 'relative', height: '230px', backgroundColor: '#EAECE6', overflow: 'hidden' }}>
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                  />
-                  {p.link && (
-                    <div
-                      style={{
-                        position: 'absolute',
-                        top: '12px',
-                        right: '12px',
-                        backgroundColor: 'rgba(12, 20, 26, 0.85)',
-                        color: '#FFFFFF',
-                        borderRadius: '50%',
-                        width: '32px',
-                        height: '32px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                      title="Buka Website"
-                    >
-                      <ExternalLink size={15} />
-                    </div>
-                  )}
-                </div>
-
-                {/* Judul & Tahun */}
-                <div style={{ padding: '1.5rem' }}>
-                  <span
-                    style={{
-                      display: 'block',
-                      fontSize: '0.78rem',
-                      fontWeight: 750,
-                      color: 'var(--color-text-secondary)',
-                      marginBottom: '0.35rem',
-                      letterSpacing: '0.04em',
-                    }}
-                  >
-                    Tahun {p.year}
-                  </span>
-                  <h3
-                    style={{
-                      fontSize: '1.2rem',
-                      fontWeight: 800,
-                      color: 'var(--color-navy)',
-                      textTransform: 'uppercase',
-                      lineHeight: 1.25,
-                      letterSpacing: '-0.02em',
-                    }}
-                  >
-                    {p.title}
-                  </h3>
-                </div>
-              </div>
-            );
-
-            return p.link ? (
-              <Reveal key={p.id} delay={idx * 95} style={{ height: '100%' }}>
-                <a
-                  href={p.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ textDecoration: 'none', display: 'block', height: '100%' }}
-                >
-                  {CardInner}
-                </a>
-              </Reveal>
-            ) : (
-              <Reveal key={p.id} delay={idx * 95} style={{ height: '100%' }}>
-                <div style={{ display: 'block', height: '100%' }}>
-                  {CardInner}
-                </div>
-              </Reveal>
-            );
-          })}
+          {previewProjects.map((p, idx) => (
+            <Reveal key={p.id} delay={idx * 95} style={{ height: '100%' }}>
+              <PortfolioCard project={p} />
+            </Reveal>
+          ))}
         </div>
 
         {/* Big Dark Banner underneath matching reference */}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, ExternalLink, Check, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Zap } from 'lucide-react';
 import Reveal from './Reveal';
+import PortfolioCard from './PortfolioCard';
 
 export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProject }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -25,7 +26,7 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
       id: 'simfoni-kampus',
       categoryKey: 'kampus',
       title: 'SIMFONI KAMPUS 2026',
-      year: '2026',
+      categoryLabel: 'Website Event & Organisasi Kampus',
       image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80',
       link: '',
     },
@@ -33,7 +34,7 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
       id: 'artisan-woodcraft',
       categoryKey: 'umkm',
       title: 'ARTISAN WOODCRAFT',
-      year: '2025',
+      categoryLabel: 'Website Katalog & Showroom UMKM',
       image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80',
       link: '',
     },
@@ -41,7 +42,7 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
       id: 'dinas-inovasi',
       categoryKey: 'instansi',
       title: 'DINAS INOVASI DAERAH',
-      year: '2025',
+      categoryLabel: 'Website Company Profile & Instansi',
       image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
       link: '',
     },
@@ -49,7 +50,7 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
       id: 'kedai-kopi',
       categoryKey: 'umkm',
       title: 'KEDAI KOPI KILAT',
-      year: '2024',
+      categoryLabel: 'Website Landing Page UMKM',
       image: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80',
       link: '',
     },
@@ -57,7 +58,7 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
       id: 'bem-teknik',
       categoryKey: 'kampus',
       title: 'BEM FAKULTAS TEKNIK',
-      year: '2024',
+      categoryLabel: 'Website Portal Organisasi Kampus',
       image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80',
       link: '',
     },
@@ -65,7 +66,7 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
       id: 'nexa-studio',
       categoryKey: 'instansi',
       title: 'NEXA STUDIO ARCHITECTURE',
-      year: '2024',
+      categoryLabel: 'Website Portofolio & Company Profile',
       image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
       link: '',
     },
@@ -73,7 +74,7 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
       id: 'logistic-tracker',
       categoryKey: 'sistem',
       title: 'LOGISTIC TRACKER',
-      year: '2023',
+      categoryLabel: 'Website Sistem & Web App Korporat',
       image: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=80',
       link: '',
     },
@@ -81,7 +82,7 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
       id: 'pesta-wirausaha',
       categoryKey: 'kampus',
       title: 'PESTA WIRAUSAHA MUDA',
-      year: '2023',
+      categoryLabel: 'Website Acara & Pendaftaran Kampus',
       image: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80',
       link: '',
     },
@@ -325,11 +326,11 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
                 borderRadius: 'var(--radius-xs)',
               }}
             >
-              {filteredProjects.length} Karya Ditampilkan
+              {filteredProjects.length} Proyek Ditampilkan
             </div>
           </div>
 
-        {/* 3-Column Project Grid Cards: HANYA JUDUL, TAHUN, DAN GAMBAR */}
+        {/* 3-Column Project Grid Cards: Nama Web/Perusahaan & Kategori */}
         <div
           style={{
             display: 'grid',
@@ -338,95 +339,11 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
             marginBottom: '4rem',
           }}
         >
-          {filteredProjects.map((p, idx) => {
-            const CardInner = (
-              <div
-                className="card"
-                style={{
-                  padding: 0,
-                  overflow: 'hidden',
-                  backgroundColor: 'var(--color-surface)',
-                  border: '1.5px solid var(--color-border)',
-                  borderRadius: 'var(--radius-md)',
-                  transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                  cursor: p.link ? 'pointer' : 'default',
-                  height: '100%',
-                }}
-              >
-                {/* Photo Mockup Frame */}
-                <div style={{ position: 'relative', height: '230px', backgroundColor: '#E2E5DC', overflow: 'hidden' }}>
-                  <img src={p.image} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  {p.link && (
-                    <div
-                      style={{
-                        position: 'absolute',
-                        top: '12px',
-                        right: '12px',
-                        backgroundColor: 'rgba(12, 20, 26, 0.85)',
-                        color: '#FFFFFF',
-                        borderRadius: '50%',
-                        width: '32px',
-                        height: '32px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                      title="Buka Website"
-                    >
-                      <ExternalLink size={15} />
-                    </div>
-                  )}
-                </div>
-
-                {/* Content: Cukup Judul & Tahun */}
-                <div style={{ padding: '1.5rem' }}>
-                  <span
-                    style={{
-                      fontSize: '0.78rem',
-                      fontWeight: 750,
-                      color: 'var(--color-text-secondary)',
-                      display: 'block',
-                      marginBottom: '0.35rem',
-                      letterSpacing: '0.04em',
-                    }}
-                  >
-                    Tahun {p.year}
-                  </span>
-                  <h3
-                    style={{
-                      fontSize: '1.2rem',
-                      fontWeight: 800,
-                      color: 'var(--color-navy)',
-                      textTransform: 'uppercase',
-                      lineHeight: 1.25,
-                      letterSpacing: '-0.02em',
-                    }}
-                  >
-                    {p.title}
-                  </h3>
-                </div>
-              </div>
-            );
-
-            return p.link ? (
-              <Reveal key={p.id} delay={(idx % 3) * 85} style={{ height: '100%' }}>
-                <a
-                  href={p.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ textDecoration: 'none', display: 'block', height: '100%' }}
-                >
-                  {CardInner}
-                </a>
-              </Reveal>
-            ) : (
-              <Reveal key={p.id} delay={(idx % 3) * 85} style={{ height: '100%' }}>
-                <div style={{ display: 'block', height: '100%' }}>
-                  {CardInner}
-                </div>
-              </Reveal>
-            );
-          })}
+          {filteredProjects.map((p, idx) => (
+            <Reveal key={p.id} delay={(idx % 3) * 85} style={{ height: '100%' }}>
+              <PortfolioCard project={p} />
+            </Reveal>
+          ))}
         </div>
 
         {/* Big Dark CTA Banner matching Reference */}
