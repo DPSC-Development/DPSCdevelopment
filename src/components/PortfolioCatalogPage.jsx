@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, ExternalLink, Check, Zap } from 'lucide-react';
+import Reveal from './Reveal';
 
 export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProject }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -131,7 +132,7 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
             marginBottom: '3rem',
           }}
         >
-          <div style={{ maxWidth: '680px' }}>
+          <Reveal style={{ maxWidth: '680px' }}>
             <h1
               style={{
                 fontSize: 'clamp(2.5rem, 4.5vw, 3.8rem)',
@@ -143,7 +144,7 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
                 textTransform: 'uppercase',
               }}
             >
-              GALERI KARYA &{' '}
+              GALERI KARYA &amp;{' '}
               <span className="highlight-lime" style={{ margin: '0.1rem 0' }}>
                 PORTOFOLIO
               </span><br />
@@ -153,28 +154,30 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
             <p style={{ fontSize: '1rem', color: 'var(--color-text-secondary)', lineHeight: 1.65 }}>
               Jelajahi berbagai solusi digital presisi tinggi yang telah kami rancang dan bangun untuk organisasi kampus, UMKM, instansi pemerintah, dan personal branding modern.
             </p>
-          </div>
+          </Reveal>
 
           {/* Right box matching reference */}
-          <div
-            style={{
-              backgroundColor: 'var(--color-surface)',
-              border: '1.5px solid var(--color-border)',
-              borderRadius: 'var(--radius-md)',
-              padding: '1.25rem 1.5rem',
-              maxWidth: '320px',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-              <div style={{ width: '8px', height: '8px', borderRadius: '2px', backgroundColor: 'var(--color-lime)' }} />
-              <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-navy)', textTransform: 'uppercase' }}>
-                SKOR KECEPATAN TINGGI
-              </span>
+          <Reveal delay={100}>
+            <div
+              style={{
+                backgroundColor: 'var(--color-surface)',
+                border: '1.5px solid var(--color-border)',
+                borderRadius: 'var(--radius-md)',
+                padding: '1.25rem 1.5rem',
+                maxWidth: '320px',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
+                <div style={{ width: '8px', height: '8px', borderRadius: '2px', backgroundColor: 'var(--color-lime)' }} />
+                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-navy)', textTransform: 'uppercase' }}>
+                  SKOR KECEPATAN TINGGI
+                </span>
+              </div>
+              <p style={{ fontSize: '0.825rem', color: 'var(--color-text-secondary)', lineHeight: 1.5 }}>
+                Zero latency, responsive, modern tech stack.
+              </p>
             </div>
-            <p style={{ fontSize: '0.825rem', color: 'var(--color-text-secondary)', lineHeight: 1.5 }}>
-              Zero latency, responsive, modern tech stack.
-            </p>
-          </div>
+          </Reveal>
         </div>
 
         {/* 4 Metrics Cards Grid matching Reference */}
@@ -187,43 +190,45 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
           }}
         >
           {stats.map((s, idx) => (
-            <div
-              key={idx}
-              style={{
-                backgroundColor: 'var(--color-surface)',
-                border: '1.5px solid var(--color-border)',
-                borderRadius: 'var(--radius-md)',
-                padding: '1.5rem',
-                display: 'flex',
-                alignItems: 'flex-start',
-                justifyContent: 'space-between',
-              }}
-            >
-              <div>
-                <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2.25rem', fontWeight: 800, color: 'var(--color-navy)', lineHeight: 1, marginBottom: '0.45rem' }}>
-                  {s.number}
-                </div>
-                <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--color-text-secondary)' }}>
-                  {s.label}
-                </div>
-              </div>
-
+            <Reveal key={idx} delay={idx * 75} style={{ height: '100%' }}>
               <div
                 style={{
-                  width: '28px',
-                  height: '28px',
-                  borderRadius: '6px',
-                  backgroundColor: 'var(--color-lime)',
-                  border: '1px solid var(--color-navy)',
+                  height: '100%',
+                  backgroundColor: 'var(--color-surface)',
+                  border: '1.5px solid var(--color-border)',
+                  borderRadius: 'var(--radius-md)',
+                  padding: '1.5rem',
                   display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: 'var(--color-navy)',
+                  alignItems: 'flex-start',
+                  justifyContent: 'space-between',
                 }}
               >
-                <Zap size={14} />
+                <div>
+                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2.25rem', fontWeight: 800, color: 'var(--color-navy)', lineHeight: 1, marginBottom: '0.45rem' }}>
+                    {s.number}
+                  </div>
+                  <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--color-text-secondary)' }}>
+                    {s.label}
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    width: '28px',
+                    height: '28px',
+                    borderRadius: '6px',
+                    backgroundColor: 'var(--color-lime)',
+                    border: '1px solid var(--color-navy)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: 'var(--color-navy)',
+                  }}
+                >
+                  <Zap size={14} />
+                </div>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
 
@@ -268,7 +273,7 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
             marginBottom: '5rem',
           }}
         >
-          {filteredProjects.map((p) => {
+          {filteredProjects.map((p, idx) => {
             const CardInner = (
               <div
                 className="card"
@@ -339,38 +344,43 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
             );
 
             return p.link ? (
-              <a
-                key={p.id}
-                href={p.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ textDecoration: 'none', display: 'block' }}
-              >
-                {CardInner}
-              </a>
+              <Reveal key={p.id} delay={(idx % 3) * 85} style={{ height: '100%' }}>
+                <a
+                  href={p.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ textDecoration: 'none', display: 'block', height: '100%' }}
+                >
+                  {CardInner}
+                </a>
+              </Reveal>
             ) : (
-              <div key={p.id} style={{ display: 'block' }}>
-                {CardInner}
-              </div>
+              <Reveal key={p.id} delay={(idx % 3) * 85} style={{ height: '100%' }}>
+                <div style={{ display: 'block', height: '100%' }}>
+                  {CardInner}
+                </div>
+              </Reveal>
             );
           })}
         </div>
 
         {/* Workflow Section matching Reference (ALUR KERJA PRESISI DPS'C) */}
         <div style={{ marginBottom: '5.5rem' }}>
-          <div style={{ marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-text-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', marginBottom: '0.45rem' }}>
-              STANDAR REKAYASA PRESISI
-            </span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '1.5rem' }}>
-              <h2 style={{ fontSize: 'clamp(2rem, 3.8vw, 2.75rem)', color: 'var(--color-navy)', textTransform: 'uppercase', lineHeight: 1.15 }}>
-                ALUR KERJA PRESISI DPS'C
-              </h2>
-              <p style={{ maxWidth: '440px', color: 'var(--color-text-secondary)', fontSize: '0.925rem', lineHeight: 1.6 }}>
-                Bagaimana kami mengeksekusi spesifikasi web menjadi solusi yang tangkas, terukur, dan bebas drama teknis dalam 4 tahap terukur.
-              </p>
+          <Reveal>
+            <div style={{ marginBottom: '2.5rem' }}>
+              <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-text-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', marginBottom: '0.45rem' }}>
+                STANDAR REKAYASA PRESISI
+              </span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '1.5rem' }}>
+                <h2 style={{ fontSize: 'clamp(2rem, 3.8vw, 2.75rem)', color: 'var(--color-navy)', textTransform: 'uppercase', lineHeight: 1.15 }}>
+                  ALUR KERJA PRESISI DPS'C
+                </h2>
+                <p style={{ maxWidth: '440px', color: 'var(--color-text-secondary)', fontSize: '0.925rem', lineHeight: 1.6 }}>
+                  Bagaimana kami mengeksekusi spesifikasi web menjadi solusi yang tangkas, terukur, dan bebas drama teknis dalam 4 tahap terukur.
+                </p>
+              </div>
             </div>
-          </div>
+          </Reveal>
 
           <div
             style={{
@@ -379,45 +389,48 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
               gap: '1.5rem',
             }}
           >
-            {workflowSteps.map((step) => (
-              <div
-                key={step.num}
-                style={{
-                  backgroundColor: 'var(--color-surface)',
-                  border: '1.5px solid var(--color-border)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '1.75rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                }}
-              >
-                <div>
-                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2.5rem', fontWeight: 800, color: 'var(--color-lime)', lineHeight: 1, marginBottom: '1.25rem' }}>
-                    {step.num}
+            {workflowSteps.map((step, idx) => (
+              <Reveal key={step.num} delay={idx * 85} style={{ height: '100%' }}>
+                <div
+                  style={{
+                    height: '100%',
+                    backgroundColor: 'var(--color-surface)',
+                    border: '1.5px solid var(--color-border)',
+                    borderRadius: 'var(--radius-md)',
+                    padding: '1.75rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                  }}
+                >
+                  <div>
+                    <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2.5rem', fontWeight: 800, color: 'var(--color-lime)', lineHeight: 1, marginBottom: '1.25rem' }}>
+                      {step.num}
+                    </div>
+                    <h3 style={{ fontSize: '1.15rem', color: 'var(--color-navy)', textTransform: 'uppercase', marginBottom: '0.85rem' }}>
+                      {step.title}
+                    </h3>
+                    <p style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', lineHeight: 1.6, marginBottom: '1.75rem' }}>
+                      {step.desc}
+                    </p>
                   </div>
-                  <h3 style={{ fontSize: '1.15rem', color: 'var(--color-navy)', textTransform: 'uppercase', marginBottom: '0.85rem' }}>
-                    {step.title}
-                  </h3>
-                  <p style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', lineHeight: 1.6, marginBottom: '1.75rem' }}>
-                    {step.desc}
-                  </p>
-                </div>
 
-                <div style={{ paddingTop: '0.85rem', borderTop: '1px solid var(--color-border)', fontSize: '0.68rem', fontWeight: 800, color: 'var(--color-navy)', letterSpacing: '0.04em' }}>
-                  {step.duration}
+                  <div style={{ paddingTop: '0.85rem', borderTop: '1px solid var(--color-border)', fontSize: '0.68rem', fontWeight: 800, color: 'var(--color-navy)', letterSpacing: '0.04em' }}>
+                    {step.duration}
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
 
         {/* Big Dark CTA Banner matching Reference */}
-        <div
-          style={{
-            backgroundColor: 'var(--color-navy)',
-            borderRadius: 'var(--radius-md)',
-            padding: 'clamp(2.5rem, 5vw, 4rem)',
+        <Reveal delay={100}>
+          <div
+            style={{
+              backgroundColor: 'var(--color-navy)',
+              borderRadius: 'var(--radius-md)',
+              padding: 'clamp(2.5rem, 5vw, 4rem)',
             color: '#FFFFFF',
             display: 'flex',
             flexWrap: 'wrap',
@@ -484,7 +497,8 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
               ← KEMBALI KE BERANDA UTAMA
             </button>
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </div>
   );

@@ -173,63 +173,55 @@ export const PRICING_PACKAGES = [
 
 export const TEAM_MEMBERS = [
   {
-    name: "Darren",
-    role: "Project Manager (PM)",
-    specialty: "Project Management, Client Success, Agile Timeline",
+    name: "ZAHWAN",
+    tag: "UI/UX & CONTENT STRATEGY",
+    role: "UI/UX DESIGNER & CREATIVE LEAD",
+    bio: "Merancang visual antarmuka presisi, alur pengalaman pengguna intuitif, dan memastikan pesan bisnis brand Anda tersampaikan dengan kuat.",
+    image: "/team/zahwan.jpg",
+    imagePosition: "50% 18%",
+    socials: {
+      linkedin: "https://www.linkedin.com/in/zahwan-ardy-septian/",
+      instagram: "https://www.instagram.com/zahwanardy/",
+      email: ""
+    }
+  },
+  {
+    name: "FATUR",
+    tag: "BACK-END & INFRASTRUCTURE",
+    role: "BACK-END & CLOUD ARCHITECT",
+    bio: "Menangani arsitektur data, keamanan form, integrasi API sistem, serta keandalan cloud hosting agar website Anda selalu stabil.",
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=600&q=80",
+    imagePosition: "top center",
+    socials: {
+      linkedin: "https://www.linkedin.com/in/fturrchmn/",
+      instagram: "https://www.instagram.com/ftrr_chmn/",
+      email: "mailto:ptr330rachman@gmail.com"
+    }
+  },
+  {
+    name: "HAFIZH",
+    tag: "FRONT-END & CREATIVE TECH",
+    role: "FRONT-END ENGINEER & TECH LEAD",
+    bio: "Menghidupkan desain visual menjadi web interaktif berkinerja tinggi. Spesialis React, Three.js, dan optimasi kecepatan rendering.",
+    image: "/team/hafizh.jpg?v=2",
+    imagePosition: "50% 32%",
+    socials: {
+      linkedin: "https://www.linkedin.com/in/hafizh-ala-udin-fajri-860593317",
+      instagram: "https://www.instagram.com/hafizhfajrii/",
+      email: "mailto:hafizhalaudinf@gmail.com"
+    }
+  },
+  {
+    name: "DARREN",
+    tag: "PROJECT MANAGEMENT & CLIENT LEAD",
+    role: "PROJECT MANAGER (PM)",
     bio: "Mengawal timeline proyek, koordinasi kebutuhan klien, serta memastikan setiap tahap pengembangan berjalan tepat waktu, terukur, dan transparan.",
-    avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
-    placeholderBg: "#DCE3E6",
-    initials: "DR",
+    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80",
+    imagePosition: "top center",
     socials: {
-      linkedin: "https://linkedin.com/in/darren-dpsc",
-      facebook: "https://facebook.com/darren",
-      instagram: "https://instagram.com/darren",
-      email: "mailto:darren@dpsc.dev"
-    }
-  },
-  {
-    name: "Zahwan",
-    role: "UI/UX Designer & Content Coordinator",
-    specialty: "User Experience, Visual Geometry, Brand Identity",
-    bio: "Fokus merancang antarmuka yang berani, human-centric, dan memastikan setiap copywriting berbicara langsung ke kebutuhan klien.",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
-    placeholderBg: "#E0E3B6",
-    initials: "ZW",
-    socials: {
-      linkedin: "https://linkedin.com/in/zahwan-dpsc",
-      facebook: "https://facebook.com/zahwan",
-      instagram: "https://instagram.com/zahwan",
-      email: "mailto:zahwan@dpsc.dev"
-    }
-  },
-  {
-    name: "Hafiz",
-    role: "Front-end Engineer & Creative Technologist",
-    specialty: "React, Three.js, Interactive Animations, Performance",
-    bio: "Menghidupkan desain menjadi pengalaman web yang cepat, responsif di segala layar, serta menghadirkan interaktivitas visual 3D yang berkesan.",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-    placeholderBg: "#D9DA16",
-    initials: "HF",
-    socials: {
-      linkedin: "https://linkedin.com/in/hafiz-dpsc",
-      facebook: "https://facebook.com/hafiz",
-      instagram: "https://instagram.com/hafiz",
-      email: "mailto:hafiz@dpsc.dev"
-    }
-  },
-  {
-    name: "Fatur",
-    role: "Back-end Engineer & Cloud Deployment",
-    specialty: "API Architecture, Node.js, Cloud Hosting, System Security",
-    bio: "Memastikan fondasi server andal, data aman, pengiriman form tanpa celah, dan infrastruktur deployment yang selalu stabil.",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
-    placeholderBg: "#BDC4A7",
-    initials: "FT",
-    socials: {
-      linkedin: "https://linkedin.com/in/fatur-dpsc",
-      facebook: "https://facebook.com/fatur",
-      instagram: "https://instagram.com/fatur",
-      email: "mailto:fatur@dpsc.dev"
+      linkedin: "https://www.linkedin.com/in/mdarrenachillessetiawan/",
+      instagram: "https://www.instagram.com/darrrensetiawan/",
+      email: ""
     }
   }
 ];

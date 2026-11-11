@@ -133,6 +133,11 @@ export default function Footer({ onNavClick, onOpenPortfolio }) {
             </h4>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.85rem' }}>
               <li>
+                <button onClick={() => onNavClick('keunggulan')} style={{ color: 'var(--color-text-secondary)', textAlign: 'left' }}>
+                  Keunggulan &amp; Alur Kerja
+                </button>
+              </li>
+              <li>
                 <button onClick={() => onNavClick('harga')} style={{ color: 'var(--color-text-secondary)', textAlign: 'left' }}>
                   Paket Pilihan Investasi
                 </button>

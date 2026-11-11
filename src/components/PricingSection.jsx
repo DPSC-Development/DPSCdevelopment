@@ -1,5 +1,6 @@
 import React from 'react';
 import { Check, ArrowRight, Lightbulb } from 'lucide-react';
+import Reveal from './Reveal';
 
 export default function PricingSection({ onSelectPackage }) {
   const packages = [
@@ -62,17 +63,19 @@ export default function PricingSection({ onSelectPackage }) {
     <section id="harga" className="section-padding" style={{ backgroundColor: 'var(--color-bg)', borderBottom: '1px solid var(--color-border)' }}>
       <div className="container">
         {/* Section Header */}
-        <div className="section-header">
-          <div className="section-tag">
-            <span>PILIHAN PAKET INVESTASI</span>
+        <Reveal>
+          <div className="section-header">
+            <div className="section-tag">
+              <span>PILIHAN PAKET INVESTASI</span>
+            </div>
+            <h2 className="section-title">
+              PAKET INVESTASI FLEKSIBEL SESUAI KEBUTUHAN ANDA
+            </h2>
+            <p className="section-description">
+              Transparan tanpa biaya tersembunyi. Didesain pas untuk anggaran organisasi kampus, UMKM bertumbuh, hingga institusi resmi.
+            </p>
           </div>
-          <h2 className="section-title">
-            PAKET INVESTASI FLEKSIBEL SESUAI KEBUTUHAN ANDA
-          </h2>
-          <p className="section-description">
-            Transparan tanpa biaya tersembunyi. Didesain pas untuk anggaran organisasi kampus, UMKM bertumbuh, hingga institusi resmi.
-          </p>
-        </div>
+        </Reveal>
 
         {/* 3 Pricing Cards */}
         <div
@@ -84,21 +87,22 @@ export default function PricingSection({ onSelectPackage }) {
             marginBottom: '3rem',
           }}
         >
-          {packages.map((pkg) => (
-            <div
-              key={pkg.id}
-              className="card"
-              style={{
-                position: 'relative',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                padding: '2.25rem 2rem',
-                backgroundColor: 'var(--color-surface)',
-                border: pkg.highlight ? '2.5px solid var(--color-navy)' : '1px solid var(--color-border)',
-                boxShadow: pkg.highlight ? 'var(--shadow-lg)' : 'none',
-              }}
-            >
+          {packages.map((pkg, idx) => (
+            <Reveal key={pkg.id} delay={idx * 95} style={{ height: '100%' }}>
+              <div
+                className="card"
+                style={{
+                  position: 'relative',
+                  height: '100%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  padding: '2.25rem 2rem',
+                  backgroundColor: 'var(--color-surface)',
+                  border: pkg.highlight ? '2.5px solid var(--color-navy)' : '1px solid var(--color-border)',
+                  boxShadow: pkg.highlight ? 'var(--shadow-lg)' : 'none',
+                }}
+              >
               <div>
                 {/* Popular Pill */}
                 {pkg.highlight && (
@@ -184,46 +188,49 @@ export default function PricingSection({ onSelectPackage }) {
               >
                 {pkg.btnText}
               </button>
-            </div>
+              </div>
+            </Reveal>
           ))}
         </div>
 
         {/* Bottom banner note */}
-        <div
-          style={{
-            backgroundColor: 'var(--color-surface)',
-            border: '1px solid var(--color-border)',
-            borderRadius: 'var(--radius-md)',
-            padding: '1.25rem 1.75rem',
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '1rem',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <Lightbulb size={20} color="var(--color-navy)" />
-            <span style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
-              Perlu fitur khusus di luar paket? Kami siap berdiskusi menyesuaikan kebutuhan spesifik dan anggaran Anda.
-            </span>
-          </div>
-
-          <button
-            onClick={() => onSelectPackage('Konsultasi Custom Quote')}
+        <Reveal delay={120}>
+          <div
             style={{
-              fontWeight: 750,
-              fontSize: '0.85rem',
-              color: 'var(--color-navy)',
-              display: 'inline-flex',
+              backgroundColor: 'var(--color-surface)',
+              border: '1px solid var(--color-border)',
+              borderRadius: 'var(--radius-md)',
+              padding: '1.25rem 1.75rem',
+              display: 'flex',
+              flexWrap: 'wrap',
               alignItems: 'center',
-              gap: '4px',
+              justifyContent: 'space-between',
+              gap: '1rem',
             }}
           >
-            <span>KONSULTASI CUSTOM QUOTE</span>
-            <ArrowRight size={15} />
-          </button>
-        </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <Lightbulb size={20} color="var(--color-navy)" />
+              <span style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
+                Perlu fitur khusus di luar paket? Kami siap berdiskusi menyesuaikan kebutuhan spesifik dan anggaran Anda.
+              </span>
+            </div>
+
+            <button
+              onClick={() => onSelectPackage('Konsultasi Custom Quote')}
+              style={{
+                fontWeight: 750,
+                fontSize: '0.85rem',
+                color: 'var(--color-navy)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
+              }}
+            >
+              <span>KONSULTASI CUSTOM QUOTE</span>
+              <ArrowRight size={15} />
+            </button>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

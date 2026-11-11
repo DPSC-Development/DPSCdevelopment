@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
+import UspSection from './components/UspSection';
 import PricingSection from './components/PricingSection';
 import PortfolioPreviewSection from './components/PortfolioPreviewSection';
 import PortfolioCatalogPage from './components/PortfolioCatalogPage';
@@ -60,28 +61,31 @@ export default function App() {
       <main style={{ flexGrow: 1 }}>
         {activePage === 'home' ? (
           <>
-            {/* 1. Hero Section with Interactive 3D Canvas */}
+            {/* 1. Hero Section */}
             <HeroSection
               onOpenPortfolio={handleOpenPortfolio}
               onConsultClick={handleConsultClick}
             />
 
-            {/* 2. Paket Harga Terstruktur */}
+            {/* 2. Nilai, Keunggulan & Alur Kerja Transparan */}
+            <UspSection onConsultClick={handleConsultClick} />
+
+            {/* 3. Paket Harga Terstruktur */}
             <PricingSection onSelectPackage={handleSelectPackage} />
 
-            {/* 3. Cuplikan Portofolio Unggulan */}
+            {/* 4. Cuplikan Portofolio Unggulan */}
             <PortfolioPreviewSection
               onOpenAllPortfolio={handleOpenPortfolio}
-              onSelectProject={(proj) => {
+              onSelectProject={() => {
                 setActivePage('portfolio');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
 
-            {/* 4. Tentang Kami (Gabungan Keunggulan & Founding Team) */}
+            {/* 5. Tentang Kami (Founding Team) */}
             <AboutTeamSection onConsultClick={handleConsultClick} />
 
-            {/* 5. Kontak & Konsultasi Langsung */}
+            {/* 6. Kontak & Konsultasi Langsung */}
             <ContactSection
               prefilledPackage={prefilledPackage}
               prefilledProject={prefilledProject}

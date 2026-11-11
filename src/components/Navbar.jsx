@@ -8,6 +8,7 @@ export default function Navbar({ activePage, setActivePage }) {
   const scrollLockTimeoutRef = useRef(null);
 
   const navLinks = [
+    { label: 'KEUNGGULAN', id: 'keunggulan', page: 'home' },
     { label: 'PAKET HARGA', id: 'harga', page: 'home' },
     { label: 'PORTOFOLIO', id: 'portofolio-preview', page: 'home' },
     { label: 'TENTANG KAMI', id: 'tim', page: 'home' },
@@ -44,7 +45,7 @@ export default function Navbar({ activePage, setActivePage }) {
       }
 
       // Check sections in actual landing page DOM order
-      const sections = ['harga', 'portofolio-preview', 'tim', 'kontak'];
+      const sections = ['keunggulan', 'harga', 'portofolio-preview', 'tim', 'kontak'];
       const viewportTrigger = 180;
       let current = '';
 
@@ -108,7 +109,7 @@ export default function Navbar({ activePage, setActivePage }) {
         zIndex: 50,
         backgroundColor: 'var(--color-lime)',
         borderBottom: '2px solid var(--color-navy)',
-        boxShadow: '0 4px 20px rgba(12, 20, 26, 0.08)',
+        boxShadow: isScrolled ? '0 6px 24px rgba(12, 20, 26, 0.14)' : '0 4px 20px rgba(12, 20, 26, 0.08)',
         transition: 'all 0.2s ease',
       }}
     >

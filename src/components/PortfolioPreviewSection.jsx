@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, ExternalLink } from 'lucide-react';
+import Reveal from './Reveal';
 
 export default function PortfolioPreviewSection({ onOpenAllPortfolio }) {
   const previewProjects = [
@@ -40,20 +41,20 @@ export default function PortfolioPreviewSection({ onOpenAllPortfolio }) {
             marginBottom: '3.5rem',
           }}
         >
-          <div style={{ maxWidth: '540px' }}>
+          <Reveal style={{ maxWidth: '540px' }}>
             <div className="section-tag" style={{ marginBottom: '0.75rem' }}>
               <span>REKAM JEJAK NYATA</span>
             </div>
             <h2 style={{ fontSize: 'clamp(2rem, 3.8vw, 2.75rem)', color: 'var(--color-navy)', textTransform: 'uppercase', lineHeight: 1.15 }}>
               PREVIEW PORTOFOLIO UNGGULAN
             </h2>
-          </div>
+          </Reveal>
 
-          <div style={{ maxWidth: '440px' }}>
+          <Reveal delay={100} style={{ maxWidth: '440px' }}>
             <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>
               Pilihan karya representatif yang mewakili standar pengerjaan dan performa rekayasa web dari tim DPS'C.
             </p>
-          </div>
+          </Reveal>
         </div>
 
         {/* Portfolio Cards Grid: Hanya Judul, Tahun, dan Gambar */}
@@ -65,7 +66,7 @@ export default function PortfolioPreviewSection({ onOpenAllPortfolio }) {
             marginBottom: '3.5rem',
           }}
         >
-          {previewProjects.map((p) => {
+          {previewProjects.map((p, idx) => {
             const CardInner = (
               <div
                 className="card"
@@ -140,36 +141,40 @@ export default function PortfolioPreviewSection({ onOpenAllPortfolio }) {
             );
 
             return p.link ? (
-              <a
-                key={p.id}
-                href={p.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ textDecoration: 'none', display: 'block' }}
-              >
-                {CardInner}
-              </a>
+              <Reveal key={p.id} delay={idx * 95} style={{ height: '100%' }}>
+                <a
+                  href={p.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ textDecoration: 'none', display: 'block', height: '100%' }}
+                >
+                  {CardInner}
+                </a>
+              </Reveal>
             ) : (
-              <div key={p.id} style={{ display: 'block' }}>
-                {CardInner}
-              </div>
+              <Reveal key={p.id} delay={idx * 95} style={{ height: '100%' }}>
+                <div style={{ display: 'block', height: '100%' }}>
+                  {CardInner}
+                </div>
+              </Reveal>
             );
           })}
         </div>
 
         {/* Big Dark Banner underneath matching reference */}
-        <div
-          style={{
-            backgroundColor: 'var(--color-navy)',
-            borderRadius: 'var(--radius-md)',
-            padding: 'clamp(2rem, 4vw, 3rem)',
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '2rem',
-          }}
-        >
+        <Reveal delay={120}>
+          <div
+            style={{
+              backgroundColor: 'var(--color-navy)',
+              borderRadius: 'var(--radius-md)',
+              padding: 'clamp(2rem, 4vw, 3rem)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '2rem',
+            }}
+          >
           <div style={{ maxWidth: '620px' }}>
             <span
               style={{
@@ -200,7 +205,8 @@ export default function PortfolioPreviewSection({ onOpenAllPortfolio }) {
             LIHAT SEMUA PORTOFOLIO KAMI
             <ArrowRight size={17} />
           </button>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

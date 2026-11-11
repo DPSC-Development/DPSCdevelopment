@@ -300,3 +300,40 @@ input, textarea, select {
   background: #CBD0C2;
   border-radius: 4px;
 }
+
+/* Scroll Reveal UX Animations */
+.dpsc-reveal {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.dpsc-reveal-up {
+  transform: translate3d(0, 28px, 0) scale(0.985);
+}
+
+.dpsc-reveal-fade {
+  transform: translate3d(0, 12px, 0);
+}
+
+.dpsc-reveal-scale {
+  transform: translate3d(0, 18px, 0) scale(0.96);
+}
+
+.dpsc-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dpsc-reveal,
+  .dpsc-reveal-up,
+  .dpsc-reveal-fade,
+  .dpsc-reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
