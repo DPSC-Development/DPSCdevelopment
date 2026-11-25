@@ -288,7 +288,7 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
                 marginBottom: '0.75rem',
               }}
             >
-              SIAP MEMULAI KARYA TERBAIK?
+              SIAP MEMULAI PROYEK TERBAIK?
             </span>
 
             <h2 style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.5rem)', textTransform: 'uppercase', lineHeight: 1.2, marginBottom: '1rem', color: '#FFFFFF' }}>

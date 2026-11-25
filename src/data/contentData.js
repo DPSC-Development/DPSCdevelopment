@@ -178,7 +178,7 @@ export const TEAM_MEMBERS = [
     name: "ZAHWAN",
     tag: "MANAGING DIRECTOR",
     role: "MANAGING DIRECTOR",
-    bio: "Memimpin arah strategis bisnis, hubungan kemitraan klien, dan memastikan setiap karya DPS'C memiliki nilai komersial yang tinggi.",
+    bio: "Memimpin arah strategis bisnis, hubungan kemitraan klien, dan memastikan setiap proyek DPS'C memiliki nilai komersial yang tinggi.",
     image: "/team/zahwan.jpg",
     imagePosition: "50% 18%",
     socials: {

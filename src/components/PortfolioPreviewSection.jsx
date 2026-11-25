@@ -32,7 +32,7 @@ export default function PortfolioPreviewSection({ onOpenAllPortfolio }) {
 
           <Reveal delay={100} style={{ maxWidth: '440px' }}>
             <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>
-              Pilihan karya representatif yang mewakili standar pengerjaan dan performa rekayasa web dari tim DPS'C.
+              Pilihan proyek representatif yang mewakili standar pengerjaan dan performa rekayasa web dari tim DPS'C.
             </p>
           </Reveal>
         </div>
