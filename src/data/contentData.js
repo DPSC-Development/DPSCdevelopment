@@ -243,40 +243,13 @@ export const PORTFOLIO_CATEGORIES = [
 
 export const PORTFOLIO_PROJECTS = [
   {
-    id: "desa-resapombo",
-    categoryKey: "profil",
-    title: "DESA RESAPOMBO",
-    categoryLabel: "Website Pemerintahan & Company Profile",
-    image: "/portfolio/desa-resapombo.jpg",
-    link: "https://resapombo.biz.id/",
-    featured: true
-  },
-  {
-    id: "xl-satu",
-    categoryKey: "bisnis",
-    title: "XL SATU SALES",
-    categoryLabel: "Website Sales & Landing Page Internet",
-    image: "/portfolio/xl-satu.jpg",
-    link: "https://www.internet-cepat.id/",
-    featured: true
-  },
-  {
-    id: "zoonius-3d",
+    id: "beasiswa-lentera-bangsa",
     categoryKey: "aplikasi",
-    title: "ZOONIUS 3D",
-    categoryLabel: "Website Edukatif Interaktif 3D",
-    image: "/portfolio/zoonius-3d.jpg?v=2",
-    link: "",
+    title: "BEASISWA LENTERA BANGSA",
+    categoryLabel: "Website Simple LMS & Portal Beasiswa",
+    image: "/portfolio/lentera-bangsa.png?v=2",
+    link: "https://beasiswalenterabangsa.site/",
     featured: true
-  },
-  {
-    id: "pangania",
-    categoryKey: "bisnis",
-    title: "PANGANIA",
-    categoryLabel: "Website Pemesanan & Katalog Produk",
-    image: "/portfolio/pangania.jpg",
-    link: "",
-    featured: false
   },
   {
     id: "brawijaya-film-festival",
@@ -285,15 +258,60 @@ export const PORTFOLIO_PROJECTS = [
     categoryLabel: "Website Event & Festival Kampus",
     image: "/portfolio/brawijaya-film-festival.jpg",
     link: "https://www.brawijayafilmfestival.my.id/",
+    featured: true
+  },
+  {
+    id: "ub-virtual-tour",
+    categoryKey: "aplikasi",
+    title: "UB VIRTUAL TOUR 360°",
+    categoryLabel: "Website Virtual Reality Tour Kampus",
+    image: "/portfolio/ub-virtual-tour.jpg?v=2",
+    link: "",
+    featured: true
+  },
+  {
+    id: "desa-resapombo",
+    categoryKey: "profil",
+    title: "DESA RESAPOMBO",
+    categoryLabel: "Website Pemerintahan & Company Profile",
+    image: "/portfolio/desa-resapombo.jpg",
+    link: "https://resapombo.biz.id/",
     featured: false
   },
   {
-    id: "beasiswa-lentera-bangsa",
+    id: "xl-satu",
+    categoryKey: "bisnis",
+    title: "XL SATU SALES",
+    categoryLabel: "Website Sales & Landing Page Internet",
+    image: "/portfolio/xl-satu.jpg",
+    link: "https://www.internet-cepat.id/",
+    featured: false
+  },
+  {
+    id: "zoonius-3d",
     categoryKey: "aplikasi",
-    title: "BEASISWA LENTERA BANGSA",
-    categoryLabel: "Website Simple LMS & Portal Beasiswa",
-    image: "/portfolio/lentera-bangsa.png?v=2",
-    link: "https://beasiswalenterabangsa.site/",
+    title: "ZOONIUS 3D",
+    categoryLabel: "Website Edukatif Interaktif 3D",
+    image: "/portfolio/zoonius-3d.jpg?v=2",
+    link: "",
+    featured: false
+  },
+  {
+    id: "seat-bus-arbi",
+    categoryKey: "bisnis",
+    title: "SEAT BUS ARBI",
+    categoryLabel: "Website Pemesanan Kursi Bus",
+    image: "/portfolio/seat-bus.png",
+    link: "https://seat-bus-arbi.vercel.app/",
+    featured: false
+  },
+  {
+    id: "pangania",
+    categoryKey: "bisnis",
+    title: "PANGANIA",
+    categoryLabel: "Website Pemesanan & Katalog Produk",
+    image: "/portfolio/pangania.jpg",
+    link: "",
     featured: false
   },
   {
@@ -306,30 +324,12 @@ export const PORTFOLIO_PROJECTS = [
     featured: false
   },
   {
-    id: "ub-virtual-tour",
-    categoryKey: "aplikasi",
-    title: "UB VIRTUAL TOUR 360°",
-    categoryLabel: "Website Virtual Reality Tour Kampus",
-    image: "/portfolio/ub-virtual-tour.jpg?v=2",
-    link: "",
-    featured: false
-  },
-  {
     id: "hafizh-dev",
     categoryKey: "profil",
     title: "HAFIZH.DEV",
     categoryLabel: "Website Portofolio & Personal Brand",
     image: "/portfolio/hafizh-dev.png",
     link: "https://hafizh.me",
-    featured: false
-  },
-  {
-    id: "seat-bus-arbi",
-    categoryKey: "bisnis",
-    title: "SEAT BUS ARBI",
-    categoryLabel: "Website Pemesanan Kursi Bus",
-    image: "/portfolio/seat-bus.png",
-    link: "https://seat-bus-arbi.vercel.app/",
     featured: false
   }
 ];

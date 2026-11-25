@@ -26,13 +26,13 @@ export default function PortfolioPreviewSection({ onOpenAllPortfolio }) {
               <span>REKAM JEJAK NYATA</span>
             </div>
             <h2 style={{ fontSize: 'clamp(2rem, 3.8vw, 2.75rem)', color: 'var(--color-navy)', textTransform: 'uppercase', lineHeight: 1.15 }}>
-              PREVIEW PORTOFOLIO UNGGULAN
+              PREVIEW PORTOFOLIO KAMI
             </h2>
           </Reveal>
 
           <Reveal delay={100} style={{ maxWidth: '440px' }}>
             <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>
-              Pilihan proyek representatif yang mewakili standar pengerjaan dan performa rekayasa web dari tim DPS'C.
+              Sebagian proyek yang mewakili standar pengerjaan dan performa rekayasa web dari tim DPS'C.
             </p>
           </Reveal>
         </div>
