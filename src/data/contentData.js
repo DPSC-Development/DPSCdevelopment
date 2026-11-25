@@ -98,100 +98,105 @@ export const WORKFLOW_STEPS = [
 
 export const PRICING_PACKAGES = [
   {
-    id: "kampus",
-    badge: "Paling Hemat",
-    name: "Paket Kampus & Acara",
-    target: "Khusus Mahasiswa, Himpunan, BEM, & Panitia Event",
-    priceRange: "Mulai Rp 499.000",
-    description: "Solusi cepat untuk website acara kampus, seminar, pendaftaran delegasi, atau profil organisasi dengan deadline ketat.",
+    id: "landing-page",
+    badge: "Solusi Cepat",
+    category: "STARTER / EVENT & PROMOSI",
+    name: "Paket Landing Page",
+    target: "Promosi Produk, Acara, Kampanye & UMKM",
+    price: "Rp 700.000",
+    period: "/proyek",
+    priceRange: "Rp 700.000",
+    description: "Website satu halaman berdesain menarik, cepat dan responsif, sudah termasuk domain & hosting 1 tahun untuk segera online.",
     features: [
-      "1 Halaman Landing Page Acara / Himpunan",
-      "Formulir Pendaftaran Terintegrasi Spreadsheet / Email",
-      "Tampilan Responsif Mobile & Desktop",
-      "Bebas Revisi Sesuai Kebutuhan Kampus",
-      "Waktu Pengerjaan Kilat (3 - 5 Hari)",
-      "Bantuan Setup Domain & Hosting Kampus"
+      "1 Halaman Web Responsif & Cepat",
+      "Hosting Aktif Selama 1 Tahun",
+      "Domain (.my.id / .biz.id) Selama 1 Tahun",
+      "Custom UI/UX Design (Bukan Template Pasaran)",
+      "Integrasi Tombol WhatsApp & Kontak Langsung",
+      "Setup Lengkap & Pendampingan Hingga Live"
     ],
     highlight: false,
-    ctaText: "Pilih Paket Kampus"
+    ctaText: "Pilih Paket Landing Page"
   },
   {
-    id: "umkm",
-    badge: "Solusi UMKM",
-    name: "Paket UMKM Starter",
-    target: "Pemilik Usaha Kuliner, Toko, Jasa, & Kreator",
-    priceRange: "Mulai Rp 899.000",
-    description: "Bangun citra bisnis terpercaya dengan website katalog produk dan tombol order yang langsung terhubung ke WhatsApp.",
-    features: [
-      "Landing Page Promosi / Katalog Bisnis",
-      "Tombol Order & Tanya Langsung ke WhatsApp",
-      "Galeri Foto Produk & Daftar Harga Jelas",
-      "Optimasi Loading Cepat & Ringan di HP",
-      "Peta Lokasi Bisnis & Integrasi Media Sosial",
-      "Garansi Maintenance & Pendampingan 1 Bulan"
-    ],
-    highlight: false,
-    ctaText: "Pilih Paket UMKM"
-  },
-  {
-    id: "pro",
+    id: "company-profile",
     badge: "Paling Diminati ⭐",
-    name: "Paket Bisnis & Company Profile",
-    target: "Instansi, Korporasi, Startup, & Usaha Berkembang",
-    priceRange: "Mulai Rp 2.499.000",
-    description: "Website representatif berstandar industri dengan halaman interaktif lengkap untuk meningkatkan kredibilitas klien dan investor.",
+    category: "PRO / BISNIS & INSTANSI",
+    name: "Paket Company Profile",
+    target: "Perusahaan, Bisnis, Startup & Organisasi",
+    price: "Rp 2.000.000",
+    period: "/proyek",
+    priceRange: "Rp 2.000.000",
+    description: "Website representatif 5 halaman untuk membangun kredibilitas bisnis, dilengkapi panel admin mandiri, database, dan garansi maintenance 1 tahun.",
     features: [
-      "Multi-Section / Multi-Page (Beranda, Layanan, Portofolio, Kontak)",
-      "Desain Visual Khusus (Bukan Template Pasaran)",
-      "Animasi Interaktif Halus & Desain Modern",
-      "Optimasi SEO On-Page Agar Mudah Ditemukan di Google",
-      "Integrasi Form Kontak & Email Bisnis Resmi",
-      "Garansi Pemeliharaan Penuh Selama 3 Bulan"
+      "5 Halaman Web Lengkap & Interaktif",
+      "1 Halaman Admin (Dashboard Kelola Konten)",
+      "Domain (.my.id / .biz.id) Selama 1 Tahun",
+      "Cloud Hosting Andal Selama 1 Tahun",
+      "Garansi Maintenance Penuh Selama 1 Tahun",
+      "Database Terintegrasi + File Data Object",
+      "Custom Design Profesional & SEO-Friendly"
     ],
     highlight: true,
-    ctaText: "Konsultasi Paket Bisnis"
+    ctaText: "Pilih Paket Company Profile"
   },
   {
     id: "custom",
     badge: "Sistem Khusus",
-    name: "Paket Custom & Web App",
-    target: "Kebutuhan Sistem Internal, Pemesanan, & Inventory",
-    priceRange: "Konsultasi / Sesuai Scope",
-    description: "Sistem web berbasis kebutuhan kustom Anda dengan backend database, alur pengguna bertahap, dan keamanan ketat.",
+    category: "SISTEM KHUSUS & WEB APP",
+    name: "Paket Custom",
+    target: "Web App, Sistem Reservasi, Booking & Kebutuhan Spesifik",
+    price: "Start Rp 2.000.000",
+    period: "- Your Price",
+    priceRange: "Start Rp 2.000.000 - Your Price",
+    description: "Sistem berbasis kebutuhan kustom Anda. Sudah mencakup semua fitur paket Company Profile dengan penambahan fitur sesuai estimasi jam kerja.",
     features: [
-      "Arsitektur Sistem & Database Custom",
-      "Dashboard Manajemen & Pengelolaan Data",
-      "Fitur Khusus (Booking, Reservasi, Filter Kompleks)",
-      "Autentikasi Aman & Sanitasi Input Ketat",
-      "Dokumentasi Teknis & Panduan Pemakaian",
-      "Dukungan Skalabilitas Jangka Panjang"
+      "Mencakup Semua Fitur Paket Company Profile",
+      "1 Halaman Admin / Dashboard Kustom",
+      "Domain (.my.id / .biz.id) + Hosting 1 Tahun",
+      "Maintenance Sistem Penuh 1 Tahun",
+      "Custom Feature & UI/UX Sesuai Alur Bisnis Anda",
+      "Estimasi Transparan: Frontend Rp 30.000/jam",
+      "Estimasi Transparan: Backend Rp 50.000/jam"
     ],
     highlight: false,
-    ctaText: "Diskusikan Kebutuhan Custom"
+    ctaText: "Konsultasikan Kebutuhan Custom"
   }
 ];
+
+export const PRICING_ADDITIONAL_INFO = {
+  customRates: [
+    { role: "Frontend Feature", rate: "Rp 30.000/jam", desc: "UI interaktif, komponen dinamis, dan halaman tambahan" },
+    { role: "Backend Feature", rate: "Rp 50.000/jam", desc: "API, sistem database, autentikasi, dan logika bisnis" }
+  ],
+  maintenanceRenewal: "Rp 150.000 + Biaya Domain & Hosting / tahun",
+  adsManagement: "Rp 75.000 / bulan"
+};
 
 export const TEAM_MEMBERS = [
   {
     name: "ZAHWAN",
-    tag: "UI/UX & CONTENT STRATEGY",
-    role: "UI/UX DESIGNER & CREATIVE LEAD",
-    bio: "Merancang visual antarmuka presisi, alur pengalaman pengguna intuitif, dan memastikan pesan bisnis brand Anda tersampaikan dengan kuat.",
+    tag: "MANAGING DIRECTOR",
+    role: "MANAGING DIRECTOR",
+    bio: "Memimpin arah strategis bisnis, hubungan kemitraan klien, dan memastikan setiap karya DPS'C memiliki nilai komersial yang tinggi.",
     image: "/team/zahwan.jpg",
     imagePosition: "50% 18%",
     socials: {
       linkedin: "https://www.linkedin.com/in/zahwan-ardy-septian/",
       instagram: "https://www.instagram.com/zahwanardy/",
-      email: ""
+      email: "mailto:zahwanardy@gmail.com"
     }
   },
   {
     name: "FATUR",
-    tag: "BACK-END & INFRASTRUCTURE",
-    role: "BACK-END & CLOUD ARCHITECT",
-    bio: "Menangani arsitektur data, keamanan form, integrasi API sistem, serta keandalan cloud hosting agar website Anda selalu stabil.",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=600&q=80",
-    imagePosition: "top center",
+    tag: "FULLSTACK WEB DEVELOPER",
+    role: "FULLSTACK WEB DEVELOPER",
+    bio: "Membangun arsitektur web menyeluruh dari antarmuka dinamis, integrasi database, hingga deployment cloud hosting yang stabil.",
+    image: "/team/fatur.jpg?v=4",
+    imagePosition: "50% 30%",
+    imageScale: 1.45,
+    imageTranslateY: "-7%",
+    imageTransformOrigin: "50% 30%",
     socials: {
       linkedin: "https://www.linkedin.com/in/fturrchmn/",
       instagram: "https://www.instagram.com/ftrr_chmn/",
@@ -200,9 +205,9 @@ export const TEAM_MEMBERS = [
   },
   {
     name: "HAFIZH",
-    tag: "FRONT-END & CREATIVE TECH",
-    role: "FRONT-END ENGINEER & TECH LEAD",
-    bio: "Menghidupkan desain visual menjadi web interaktif berkinerja tinggi. Spesialis React, Three.js, dan optimasi kecepatan rendering.",
+    tag: "FRONT-END & AI LEAD",
+    role: "FRONT-END & AI LEAD",
+    bio: "Mengembangkan antarmuka web modern berkinerja tinggi sekaligus memimpin riset dan integrasi kecerdasan buatan (AI) ke dalam sistem.",
     image: "/team/hafizh.jpg?v=2",
     imagePosition: "50% 32%",
     socials: {
@@ -213,15 +218,18 @@ export const TEAM_MEMBERS = [
   },
   {
     name: "DARREN",
-    tag: "PROJECT MANAGEMENT & CLIENT LEAD",
-    role: "PROJECT MANAGER (PM)",
-    bio: "Mengawal timeline proyek, koordinasi kebutuhan klien, serta memastikan setiap tahap pengembangan berjalan tepat waktu, terukur, dan transparan.",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80",
-    imagePosition: "top center",
+    tag: "BACK-END DEVELOPER",
+    role: "BACK-END DEVELOPER",
+    bio: "Merancang logika server, arsitektur API terpercaya, keamanan data, dan keandalan sistem backend untuk performa maksimal.",
+    image: "/team/darren.jpg",
+    imagePosition: "50% 30%",
+    imageScale: 1.48,
+    imageTranslateY: "-6%",
+    imageTransformOrigin: "50% 30%",
     socials: {
       linkedin: "https://www.linkedin.com/in/mdarrenachillessetiawan/",
       instagram: "https://www.instagram.com/darrrensetiawan/",
-      email: ""
+      email: "mailto:darren.achilles123@gmail.com"
     }
   }
 ];
@@ -313,6 +321,15 @@ export const PORTFOLIO_PROJECTS = [
     categoryLabel: "Website Portofolio & Personal Brand",
     image: "/portfolio/hafizh-dev.png",
     link: "https://hafizh.me",
+    featured: false
+  },
+  {
+    id: "seat-bus-arbi",
+    categoryKey: "bisnis",
+    title: "SEAT BUS ARBI",
+    categoryLabel: "Website Pemesanan Kursi Bus",
+    image: "/portfolio/seat-bus.png",
+    link: "https://seat-bus-arbi.vercel.app/",
     featured: false
   }
 ];

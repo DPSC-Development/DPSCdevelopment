@@ -42,7 +42,7 @@ export default function AboutTeamSection({ onConsultClick }) {
               ORANG DI BALIK LAYAR DPS'C
             </h2>
             <p className="section-description">
-              Kolaborasi antara Project Manager, UI/UX Specialist, Front-End Engineer, dan Back-End Architect. Tanpa perantara, Anda langsung bicara dengan eksekutor.
+              Kolaborasi antara Managing Director, Front-End & AI Lead, Fullstack Web Developer, dan Back-End Developer. Tanpa perantara, Anda langsung bicara dengan eksekutor.
             </p>
           </div>
         </Reveal>
@@ -77,7 +77,7 @@ export default function AboutTeamSection({ onConsultClick }) {
                   >
                   <div>
                     {/* Photo Frame */}
-                    <div style={{ position: 'relative', height: '270px', overflow: 'hidden', backgroundColor: '#E2E5DC' }}>
+                    <div style={{ position: 'relative', height: '280px', overflow: 'hidden', backgroundColor: '#E2E5DC' }}>
                       <img
                         src={member.image}
                         alt={member.name}
@@ -86,38 +86,24 @@ export default function AboutTeamSection({ onConsultClick }) {
                           height: '100%',
                           objectFit: 'cover',
                           objectPosition: member.imagePosition || 'top center',
+                          transform: member.imageScale
+                            ? `scale(${member.imageScale}) ${member.imageTranslateY ? `translateY(${member.imageTranslateY})` : ''}`.trim()
+                            : member.imageTranslateY
+                            ? `translateY(${member.imageTranslateY})`
+                            : undefined,
+                          transformOrigin: member.imageTransformOrigin || 'center',
                         }}
                       />
-                      <div
-                        style={{
-                          position: 'absolute',
-                          bottom: '12px',
-                          left: '12px',
-                          backgroundColor: 'rgba(12, 20, 26, 0.92)',
-                          color: '#FFFFFF',
-                          fontSize: '0.68rem',
-                          fontWeight: 800,
-                          padding: '0.25rem 0.65rem',
-                          borderRadius: 'var(--radius-xs)',
-                          letterSpacing: '0.04em',
-                        }}
-                      >
-                        {member.tag}
-                      </div>
                     </div>
 
                     {/* Member Info */}
-                    <div style={{ padding: '1.65rem 1.4rem 1.5rem 1.4rem' }}>
-                      <h3 style={{ fontSize: '1.3rem', color: 'var(--color-navy)', letterSpacing: '-0.02em', marginBottom: '0.35rem' }}>
+                    <div style={{ padding: '1.4rem 1.4rem 1.35rem 1.4rem' }}>
+                      <h3 style={{ fontSize: '1.25rem', color: 'var(--color-navy)', letterSpacing: '-0.02em', marginBottom: '0.35rem' }}>
                         {member.name}
                       </h3>
-                      <div style={{ fontSize: '0.75rem', fontWeight: 750, color: 'var(--color-text-secondary)', textTransform: 'uppercase', marginBottom: '1rem', letterSpacing: '0.03em' }}>
+                      <div style={{ fontSize: '0.75rem', fontWeight: 750, color: 'var(--color-text-secondary)', textTransform: 'uppercase', letterSpacing: '0.03em' }}>
                         {member.role}
                       </div>
-
-                      <p style={{ fontSize: '0.88rem', color: 'var(--color-text-secondary)', lineHeight: 1.6, marginBottom: '0' }}>
-                        {member.bio}
-                      </p>
                     </div>
                   </div>
 

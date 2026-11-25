@@ -1,58 +1,61 @@
 import React from 'react';
-import { Check, ArrowRight, Lightbulb } from 'lucide-react';
+import { Check, ArrowRight, Lightbulb, Code2, ShieldCheck, TrendingUp } from 'lucide-react';
 import Reveal from './Reveal';
 
 export default function PricingSection({ onSelectPackage }) {
   const packages = [
     {
-      id: 'starter',
-      category: 'ORGANISASI MAHASISWA',
-      name: 'STARTER / EVENT KAMPUS',
-      desc: 'Website acara kampus, seminar, pendaftaran delegasi, atau profil organisasi dengan deadline ketat.',
-      price: 'Rp 499.000',
+      id: 'landing-page',
+      category: 'STARTER / EVENT & PROMOSI',
+      name: 'Paket Landing Page',
+      desc: 'Website satu halaman terfokus & berkonversi tinggi, cocok untuk promosi produk, event, launching, atau UMKM yang ingin langsung menerima pesanan.',
+      price: 'Rp 700.000',
       period: '/proyek',
       features: [
-        '1 Halaman Landing Page Acara / Himpunan',
-        'Formulir Online Terintegrasi (Email / Sheet)',
-        'Tampilan Responsif Smartphone / Desktop',
-        'Garansi Revisi Fleksibel Hingga Rilis',
-        'Waktu Pengerjaan Kilat 3-5 Hari Kerja',
+        '1 Halaman Web Responsif & Cepat',
+        'Hosting Aktif Selama 1 Tahun',
+        'Domain (.my.id / .biz.id) Selama 1 Tahun',
+        'Custom UI/UX Design (Bukan Template Pasaran)',
+        'Integrasi Tombol WhatsApp & Form Kontak',
+        'Setup Lengkap & Siap Pakai Hingga Live',
       ],
       highlight: false,
-      btnText: 'PILIH PAKET KAMPUS',
+      btnText: 'PILIH PAKET LANDING PAGE',
     },
     {
-      id: 'business',
-      category: 'UMKM & BISNIS RINTISAN',
-      name: 'BUSINESS GROWTH',
-      desc: 'Website representatif berstandar industri dengan halaman interaktif lengkap untuk meningkatkan kredibilitas klien dan investor.',
-      price: 'Rp 1.250.000',
+      id: 'company-profile',
+      category: 'PRO / BISNIS & INSTANSI',
+      name: 'Paket Company Profile',
+      desc: 'Website representatif 5 halaman untuk membangun kredibilitas bisnis, dilengkapi panel admin mandiri, database, dan garansi maintenance 1 tahun.',
+      price: 'Rp 2.000.000',
       period: '/proyek',
       features: [
-        'Semua fitur Paket Starter Kampus',
-        'Hingga 3-5 Section/Halaman Custom',
-        'Katalog Produk & Direct Order WhatsApp',
-        'Optimasi SEO Dasar Google Search',
-        'Setup Domain Bisnis & Hosting Cepat',
-        'Garansi Maintenance 1 Bulan Penuh',
+        '5 Halaman Web Lengkap & Interaktif',
+        '1 Halaman Admin (Dashboard Kelola Konten)',
+        'Domain (.my.id / .biz.id) Selama 1 Tahun',
+        'Cloud Hosting Andal Selama 1 Tahun',
+        'Maintenance Sistem Penuh Selama 1 Tahun',
+        'Database Terintegrasi + File Data Object',
+        'Custom Design Eksklusif & SEO-Friendly',
       ],
       highlight: true,
-      btnText: 'PILIH PAKET BISNIS',
+      btnText: 'PILIH PAKET COMPANY PROFILE',
     },
     {
-      id: 'enterprise',
-      category: 'SISTEM & KORPORAT',
-      name: 'ENTERPRISE & INSTANSI',
-      desc: 'Company profile resmi, sistem pemesanan kustom, atau portal informasi publik dengan standar keamanan ketat.',
-      price: 'Mulai Rp 2.499.000+',
-      period: '/proyek',
+      id: 'custom',
+      category: 'SISTEM KHUSUS & WEB APP',
+      name: 'Paket Custom',
+      desc: 'Sistem web tailor-made sesuai kebutuhan unik bisnis Anda. Sudah mencakup fondasi Paket Company Profile dengan fleksibilitas fitur tanpa batas.',
+      price: 'Start Rp 2.000.000',
+      period: '- Your Price',
       features: [
-        'Semua fitur Paket Business Growth',
-        'Arsitektur Web App / Database Terintegrasi',
-        'Dashboard Manajemen & Admin Sederhana',
-        'Keamanan Data & Sanitasi Input Ketat',
-        'Dokumentasi Teknis & Panduan Pemakaian',
-        'Dedicated Support & Pendampingan 3 Bulan',
+        'Minimum Paket Company Profile Lengkap',
+        '1 Halaman Admin / Dashboard Kustom',
+        'Domain (.my.id / .biz.id) + Hosting 1 Tahun',
+        'Maintenance Sistem Penuh 1 Tahun',
+        'Custom Feature & Desain Sesuai Alur Bisnis Anda',
+        'Rate Frontend Feature: Rp 30.000 / jam',
+        'Rate Backend Feature: Rp 50.000 / jam',
       ],
       highlight: false,
       btnText: 'KONSULTASIKAN KEBUTUHAN',
@@ -69,10 +72,10 @@ export default function PricingSection({ onSelectPackage }) {
               <span>PILIHAN PAKET INVESTASI</span>
             </div>
             <h2 className="section-title">
-              PAKET INVESTASI FLEKSIBEL SESUAI KEBUTUHAN ANDA
+              PAKET INVESTASI RESMI DPS'C
             </h2>
             <p className="section-description">
-              Transparan tanpa biaya tersembunyi. Didesain pas untuk anggaran organisasi kampus, UMKM bertumbuh, hingga institusi resmi.
+              Transparan tanpa biaya tersembunyi. Dari landing page cepat, company profile profesional lengkap dengan panel admin & database, hingga sistem custom berskala besar.
             </p>
           </div>
         </Reveal>
@@ -84,7 +87,7 @@ export default function PricingSection({ onSelectPackage }) {
             gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
             gap: '1.75rem',
             alignItems: 'stretch',
-            marginBottom: '3rem',
+            marginBottom: '2.5rem',
           }}
         >
           {packages.map((pkg, idx) => (
@@ -152,8 +155,8 @@ export default function PricingSection({ onSelectPackage }) {
 
                 {/* Price Display */}
                 <div style={{ paddingBottom: '1.5rem', borderBottom: '1px solid var(--color-border)', marginBottom: '1.75rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px' }}>
-                    <span style={{ fontFamily: 'var(--font-heading)', fontSize: '2.1rem', fontWeight: 800, color: 'var(--color-navy)' }}>
+                  <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', flexWrap: 'wrap' }}>
+                    <span style={{ fontFamily: 'var(--font-heading)', fontSize: '1.95rem', fontWeight: 800, color: 'var(--color-navy)' }}>
                       {pkg.price}
                     </span>
                     <span style={{ fontSize: '0.825rem', color: 'var(--color-text-secondary)', fontWeight: 600 }}>
@@ -165,7 +168,7 @@ export default function PricingSection({ onSelectPackage }) {
                 {/* Features Checklist */}
                 <div style={{ marginBottom: '2.25rem' }}>
                   <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-navy)', display: 'block', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                    FITUR UTAMA:
+                    FITUR SUDAH TERMASUK:
                   </span>
                   <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                     {pkg.features.map((feat, i) => (
@@ -193,8 +196,105 @@ export default function PricingSection({ onSelectPackage }) {
           ))}
         </div>
 
+        {/* Additional Transparent Rates & Services */}
+        <Reveal delay={110}>
+          <div
+            style={{
+              backgroundColor: 'var(--color-surface)',
+              border: '1.5px solid var(--color-border)',
+              borderRadius: 'var(--radius-md)',
+              padding: '2rem 1.75rem',
+              marginBottom: '2rem',
+            }}
+          >
+            <div style={{ marginBottom: '1.35rem' }}>
+              <h3 style={{ fontSize: '1.1rem', color: 'var(--color-navy)', letterSpacing: '-0.01em', margin: 0, textTransform: 'uppercase' }}>
+                Ketentuan Tambahan & Layanan Pendukung (Transparan)
+              </h3>
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                gap: '1.35rem',
+              }}
+            >
+              {/* Col 1: Custom Feature Rate */}
+              <div
+                style={{
+                  padding: '1.25rem',
+                  backgroundColor: 'var(--color-bg)',
+                  borderRadius: 'var(--radius-sm)',
+                  border: '1px solid var(--color-border)',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.65rem' }}>
+                  <Code2 size={18} color="var(--color-navy)" />
+                  <span style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--color-navy)', textTransform: 'uppercase', letterSpacing: '0.03em' }}>
+                    Estimasi Fitur Kustom
+                  </span>
+                </div>
+                <div style={{ fontSize: '0.96rem', fontWeight: 800, color: 'var(--color-navy)', marginBottom: '0.35rem', lineHeight: 1.4 }}>
+                  Frontend Rp 30.000/jam <br />
+                  Backend Rp 50.000/jam
+                </div>
+                <p style={{ fontSize: '0.825rem', color: 'var(--color-text-secondary)', lineHeight: 1.5, margin: 0 }}>
+                  Custom feature akan menambahkan harga awal paket, dihitung transparan berdasarkan estimasi waktu pengerjaan sebelum proyek dimulai.
+                </p>
+              </div>
+
+              {/* Col 2: Maintenance Renewal */}
+              <div
+                style={{
+                  padding: '1.25rem',
+                  backgroundColor: 'var(--color-bg)',
+                  borderRadius: 'var(--radius-sm)',
+                  border: '1px solid var(--color-border)',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.65rem' }}>
+                  <ShieldCheck size={18} color="var(--color-navy)" />
+                  <span style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--color-navy)', textTransform: 'uppercase', letterSpacing: '0.03em' }}>
+                    Biaya Maintenance Lanjutan
+                  </span>
+                </div>
+                <div style={{ fontSize: '0.96rem', fontWeight: 800, color: 'var(--color-navy)', marginBottom: '0.35rem', lineHeight: 1.4 }}>
+                  Rp 150.000 + Biaya Domain & Hosting
+                </div>
+                <p style={{ fontSize: '0.825rem', color: 'var(--color-text-secondary)', lineHeight: 1.5, margin: 0 }}>
+                  Harga maintenance perpanjangan tahun berikutnya, mencakup pemeliharaan keamanan, update sistem, dan monitoring server.
+                </p>
+              </div>
+
+              {/* Col 3: Ads Subscription */}
+              <div
+                style={{
+                  padding: '1.25rem',
+                  backgroundColor: 'var(--color-bg)',
+                  borderRadius: 'var(--radius-sm)',
+                  border: '1px solid var(--color-border)',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.65rem' }}>
+                  <TrendingUp size={18} color="var(--color-navy)" />
+                  <span style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--color-navy)', textTransform: 'uppercase', letterSpacing: '0.03em' }}>
+                    Langganan Kelola Iklan (Ads)
+                  </span>
+                </div>
+                <div style={{ fontSize: '0.96rem', fontWeight: 800, color: 'var(--color-navy)', marginBottom: '0.35rem', lineHeight: 1.4 }}>
+                  Rp 75.000 / bulan
+                </div>
+                <p style={{ fontSize: '0.825rem', color: 'var(--color-text-secondary)', lineHeight: 1.5, margin: 0 }}>
+                  Setup dan optimasi kampanye iklan digital (Google Ads / Meta Ads) agar website Anda langsung menjangkau calon pelanggan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
         {/* Bottom banner note */}
-        <Reveal delay={120}>
+        <Reveal delay={140}>
           <div
             style={{
               backgroundColor: 'var(--color-surface)',
@@ -211,12 +311,12 @@ export default function PricingSection({ onSelectPackage }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
               <Lightbulb size={20} color="var(--color-navy)" />
               <span style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
-                Perlu fitur khusus di luar paket? Kami siap berdiskusi menyesuaikan kebutuhan spesifik dan anggaran Anda.
+                Perlu fitur khusus di luar paket atau ingin kalkulasi anggaran spesifik? Kami siap berdiskusi langsung.
               </span>
             </div>
 
             <button
-              onClick={() => onSelectPackage('Konsultasi Custom Quote')}
+              onClick={() => onSelectPackage('Konsultasi Custom Scope')}
               style={{
                 fontWeight: 750,
                 fontSize: '0.85rem',
@@ -224,6 +324,9 @@ export default function PricingSection({ onSelectPackage }) {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '4px',
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
               }}
             >
               <span>KONSULTASI CUSTOM QUOTE</span>
