@@ -9,6 +9,7 @@ import AboutTeamSection from './components/AboutTeamSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import { applyPageSeo } from './lib/seo';
 
 const PortfolioCatalogPage = lazy(() => import('./components/PortfolioCatalogPage'));
 const ArticlesPage = lazy(() => import('./components/ArticlesPage'));
@@ -34,9 +35,26 @@ export default function App() {
 
   useEffect(() => {
     if (activePage === 'home') {
-      document.title = DEFAULT_TITLE;
+      applyPageSeo({
+        title: DEFAULT_TITLE,
+        description:
+          "DPS'C (Development Per Second Creator) adalah mitra pembuatan website profesional, transparan, dan fleksibel untuk organisasi kampus, UMKM, instansi, dan personal branding.",
+        path: '/',
+      });
     } else if (activePage === 'portfolio') {
-      document.title = "Portofolio Proyek Digital | DPS'C";
+      applyPageSeo({
+        title: "Portofolio Proyek Digital | DPS'C",
+        description:
+          "Jelajahi berbagai solusi digital dan proyek website yang telah dirancang oleh tim DPS'C untuk organisasi kampus, UMKM, dan instansi.",
+        path: '/portofolio',
+      });
+    } else if (activePage === 'admin') {
+      applyPageSeo({
+        title: "Admin Panel | DPS'C",
+        description: "Panel administrasi internal DPS'C.",
+        path: '/admin',
+        robots: 'noindex, nofollow',
+      });
     }
   }, [activePage]);
 

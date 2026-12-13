@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Calendar, Clock, Search } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Reveal from './Reveal';
+import { applyPageSeo } from '../lib/seo';
 import {
   ARTICLE_CATEGORIES,
   fetchPublishedArticles,
@@ -17,7 +18,12 @@ export default function ArticlesPage({ onBackToHome, onConsultClick }) {
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
-    document.title = "Artikel & Wawasan Digital | DPS'C";
+    applyPageSeo({
+      title: "Artikel & Wawasan Digital | DPS'C",
+      description:
+        "Panduan praktis seputar pengembangan website, optimasi SEO, strategi bisnis digital, serta studi kasus proyek dari tim DPS'C.",
+      path: '/artikel',
+    });
     let active = true;
     fetchPublishedArticles().then((res) => {
       if (!active) return;

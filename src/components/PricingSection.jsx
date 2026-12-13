@@ -1,17 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { Check, ArrowRight, Lightbulb, Code2, ShieldCheck, TrendingUp } from 'lucide-react';
 import Reveal from './Reveal';
-import { DEFAULT_PACKAGES, fetchPublicPackages } from '../services/packagesService';
+import { DEFAULT_PACKAGES } from '../data/defaultPackages';
 
 export default function PricingSection({ onSelectPackage }) {
   const [packages, setPackages] = useState(DEFAULT_PACKAGES);
 
   useEffect(() => {
     let active = true;
-    fetchPublicPackages().then(({ packages: loaded }) => {
-      if (active && Array.isArray(loaded) && loaded.length > 0) {
-        setPackages(loaded);
-      }
+    import('../services/packagesService').then(({ fetchPublicPackages }) => {
+      fetchPublicPackages().then(({ packages: loaded }) => {
+        if (active && Array.isArray(loaded) && loaded.length > 0) {
+          setPackages(loaded);
+        }
+      });
     });
     return () => {
       active = false;

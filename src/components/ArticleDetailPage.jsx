@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { BRAND_INFO, TEAM_MEMBERS } from '../data/contentData';
+import { applyPageSeo, toIsoDateString } from '../lib/seo';
 import { InstagramIcon, LinkedinIcon } from './SocialIcons';
 import {
   fetchPublishedArticleBySlug,
@@ -336,9 +337,49 @@ export default function ArticleDetailPage({ onConsultClick }) {
       ([found, allRes]) => {
         if (!active) return;
         setArticle(found);
-        document.title = found
-          ? `${found.title} | Artikel DPS'C`
-          : "Artikel Tidak Ditemukan | DPS'C";
+        if (found) {
+          const publishedIso = toIsoDateString(found.publishedAt || found.createdAt);
+          const modifiedIso = toIsoDateString(found.updatedAt) || publishedIso;
+          applyPageSeo({
+            title: `${found.title} | Artikel DPS'C`,
+            description: found.excerpt,
+            path: `/artikel/${found.slug || slug}`,
+            image: found.coverImage,
+            type: 'article',
+            jsonLd: {
+              '@context': 'https://schema.org',
+              '@type': 'Article',
+              headline: found.title,
+              description: found.excerpt,
+              articleSection: found.category || 'Artikel',
+              datePublished: publishedIso,
+              dateModified: modifiedIso,
+              author: {
+                '@type': 'Person',
+                name: found.authorName || "Tim DPS'C",
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: "DPS'C (Development Per Second Creator)",
+                logo: {
+                  '@type': 'ImageObject',
+                  url: 'https://www.dpsc.my.id/dpsc-logo-square.png',
+                },
+              },
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': `https://www.dpsc.my.id/artikel/${found.slug || slug}`,
+              },
+            },
+          });
+        } else {
+          applyPageSeo({
+            title: "Artikel Tidak Ditemukan | DPS'C",
+            description: 'Artikel yang Anda cari belum tersedia.',
+            path: `/artikel/${slug || ''}`,
+            robots: 'noindex, nofollow',
+          });
+        }
         const others = (allRes.articles || []).filter((item) => item.slug !== slug).slice(0, 3);
         setRelated(others);
         setLoadedSlug(slug);

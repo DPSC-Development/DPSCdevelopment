@@ -1,13 +1,20 @@
 import {
+  getAuth,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
 } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
-import { auth, db, isFirebaseConfigured } from '../lib/firebase';
+import { app, db, isFirebaseConfigured } from '../lib/firebase';
+
+function getFirebaseAuth() {
+  if (!isFirebaseConfigured || !app) return null;
+  return getAuth(app);
+}
 
 export async function loginAdmin(email, password) {
-  if (!isFirebaseConfigured || !auth) {
+  const auth = getFirebaseAuth();
+  if (!auth) {
     throw new Error('Firebase belum dikonfigurasi. Isi variabel VITE_FIREBASE_* di .env.local terlebih dahulu.');
   }
   const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
@@ -15,12 +22,14 @@ export async function loginAdmin(email, password) {
 }
 
 export async function logoutAdmin() {
+  const auth = getFirebaseAuth();
   if (!auth) return;
   await signOut(auth);
 }
 
 export function subscribeAuthState(callback) {
-  if (!isFirebaseConfigured || !auth) {
+  const auth = getFirebaseAuth();
+  if (!auth) {
     callback(null);
     return () => {};
   }
