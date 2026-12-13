@@ -3,7 +3,7 @@ import { ArrowUp, MessageCircle, Mail } from 'lucide-react';
 import { InstagramIcon, FacebookIcon, LinkedinIcon } from './SocialIcons';
 import { BRAND_INFO } from '../data/contentData';
 
-export default function Footer({ onNavClick, onOpenPortfolio, onOpenArticles, onOpenAdmin }) {
+export default function Footer({ onNavClick, onOpenPortfolio, onOpenArticles }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -221,16 +221,6 @@ export default function Footer({ onNavClick, onOpenPortfolio, onOpenArticles, on
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-            <button
-              onClick={onOpenAdmin}
-              style={{
-                color: 'var(--color-text-muted)',
-                fontSize: '0.72rem',
-                fontWeight: 700,
-              }}
-            >
-              ADMIN
-            </button>
             <span>DIREKAYASA DENGAN PRESISI</span>
             <button
               onClick={scrollToTop}

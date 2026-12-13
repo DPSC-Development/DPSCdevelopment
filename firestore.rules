@@ -43,7 +43,7 @@ service cloud.firestore {
     //   - excerpt: string (required, 10..600 chars) - Short summary
     //   - content: string (required, 20..100000 chars) - Structured article body
     //   - category: string (required, 1..60 chars) - Article category
-    //   - coverImage: string (required, 0..2000 chars) - "" or https/http URL or "/..." relative path
+    //   - coverImage: string (required, 0..240000 chars) - "", https/http URL, "/..." path, or compressed image data URI
     //   - coverStoragePath: string (required, 0..300 chars) - "" or "articles/<filename>"
     //   - authorName: string (required, 1..100 chars) - Author display name
     //   - readTime: string (required, 1..50 chars) - Estimated read time label
@@ -146,13 +146,15 @@ service cloud.firestore {
         slug.matches("^[a-z0-9]+(-[a-z0-9]+)*$");
     }
 
-    // Validate article cover image (empty "", https/http URL, or safe relative path "/...")
+    // Validate article cover image (empty "", https/http URL, safe relative path "/...", or compressed data URI)
     function isValidCoverImage(coverImage) {
       return coverImage is string &&
-        coverImage.size() <= 2000 &&
         (coverImage == "" ||
-         isValidUrl(coverImage) ||
-         coverImage.matches("^/[^/].*"));
+         (coverImage.size() <= 2000 &&
+          (isValidUrl(coverImage) ||
+           coverImage.matches("^/[^/].*"))) ||
+         (coverImage.size() <= 240000 &&
+          coverImage.matches("^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$")));
     }
 
     // Validate article cover storage path (empty "" or "articles/<safe-filename>")

@@ -162,7 +162,6 @@ export default function App() {
         onNavClick={scrollToHomeSection}
         onOpenPortfolio={handleOpenPortfolio}
         onOpenArticles={handleOpenArticles}
-        onOpenAdmin={() => navigate('/admin')}
       />
 
       {/* Floating WhatsApp CTA */}

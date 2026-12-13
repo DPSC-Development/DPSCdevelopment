@@ -111,7 +111,7 @@ export default function AdminArticlesTab() {
         await deleteArticleCover(oldPath);
       }
       setForm((prev) => ({ ...prev, coverImage: url, coverStoragePath: path }));
-      setFeedback({ type: 'success', text: 'Gambar cover berhasil diunggah ke Firebase Storage.' });
+      setFeedback({ type: 'success', text: 'Gambar cover berhasil dikompres dan siap disimpan.' });
     } catch (err) {
       setFeedback({ type: 'error', text: err.message || 'Gagal mengunggah gambar cover.' });
     } finally {
@@ -354,9 +354,13 @@ export default function AdminArticlesTab() {
 
             <input
               type="text"
-              value={form.coverImage}
-              onChange={(e) => setForm({ ...form, coverImage: e.target.value })}
-              placeholder="Atau tempel URL gambar https://..."
+              value={form.coverImage.startsWith('data:image/') ? '' : form.coverImage}
+              onChange={(e) => setForm({ ...form, coverImage: e.target.value, coverStoragePath: '' })}
+              placeholder={
+                form.coverImage.startsWith('data:image/')
+                  ? 'Cover dari file sudah siap (atau tempel URL untuk mengganti)'
+                  : 'Atau tempel URL gambar https://...'
+              }
               style={{ ...inputStyle, flex: '1 1 260px', backgroundColor: 'var(--color-surface)' }}
             />
           </div>

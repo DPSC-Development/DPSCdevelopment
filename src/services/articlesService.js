@@ -10,11 +10,11 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
-import { deleteObject, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
-import { db, isFirebaseConfigured, storage } from '../lib/firebase';
+import { db, isFirebaseConfigured } from '../lib/firebase';
 
 const COLLECTION_NAME = 'articles';
-const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
+const MAX_INPUT_IMAGE_BYTES = 10 * 1024 * 1024;
+const MAX_COVER_DATA_URL_LENGTH = 220000;
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
 export const ARTICLE_CATEGORIES = [
@@ -103,34 +103,71 @@ export async function fetchAllArticlesAdmin() {
   return items;
 }
 
-export async function uploadArticleCover(file, slugHint) {
-  if (!isFirebaseConfigured || !storage) {
-    throw new Error('Firebase Storage belum dikonfigurasi. Periksa VITE_FIREBASE_STORAGE_BUCKET di .env.local.');
+function loadImageFromFile(file) {
+  return new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(img);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error('File gambar tidak dapat dibaca.'));
+    };
+    img.src = objectUrl;
+  });
+}
+
+function encodeCanvas(img, width, height, mimeType, quality) {
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(width));
+  canvas.height = Math.max(1, Math.round(height));
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    throw new Error('Browser tidak mendukung pemrosesan gambar.');
   }
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL(mimeType, quality);
+}
+
+export async function uploadArticleCover(file) {
   if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
     throw new Error('Format gambar harus JPG, PNG, WebP, atau GIF.');
   }
-  if (file.size > MAX_IMAGE_SIZE_BYTES) {
-    throw new Error('Ukuran gambar maksimal 5 MB.');
+  if (file.size > MAX_INPUT_IMAGE_BYTES) {
+    throw new Error('Ukuran file gambar maksimal 10 MB.');
   }
 
-  const safeSlug = slugifyArticleTitle(slugHint) || 'cover';
-  const ext = file.name.split('.').pop()?.toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
-  const storagePath = `articles/${safeSlug}-${Date.now()}.${ext}`;
-  const storageRef = ref(storage, storagePath);
+  const img = await loadImageFromFile(file);
+  const maxWidth = 1200;
+  const maxHeight = 800;
+  const baseScale = Math.min(1, maxWidth / img.width, maxHeight / img.height);
+  let targetWidth = img.width * baseScale;
+  let targetHeight = img.height * baseScale;
 
-  await uploadBytes(storageRef, file, { contentType: file.type });
-  const url = await getDownloadURL(storageRef);
-  return { url, path: storagePath };
+  const mimeCandidates = ['image/webp', 'image/jpeg'];
+  const qualitySteps = [0.82, 0.7, 0.58, 0.45];
+
+  for (let round = 0; round < 3; round += 1) {
+    for (const mime of mimeCandidates) {
+      for (const quality of qualitySteps) {
+        const dataUrl = encodeCanvas(img, targetWidth, targetHeight, mime, quality);
+        const matchesMime = dataUrl.startsWith(`data:${mime};base64,`);
+        if (matchesMime && dataUrl.length <= MAX_COVER_DATA_URL_LENGTH) {
+          return { url: dataUrl, path: '' };
+        }
+      }
+    }
+    targetWidth *= 0.75;
+    targetHeight *= 0.75;
+  }
+
+  throw new Error('Gambar terlalu besar setelah dikompres. Gunakan gambar lain atau tempel URL gambar.');
 }
 
-export async function deleteArticleCover(storagePath) {
-  if (!storage || !storagePath || !storagePath.startsWith('articles/')) return;
-  try {
-    await deleteObject(ref(storage, storagePath));
-  } catch (err) {
-    console.warn('Gagal menghapus file cover lama di Storage:', err);
-  }
+export async function deleteArticleCover() {
+  // Cover disimpan langsung sebagai URL / data URI terkompresi tanpa bucket eksternal.
 }
 
 export async function createArticle(articleData) {
