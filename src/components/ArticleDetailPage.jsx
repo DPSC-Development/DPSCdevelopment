@@ -17,101 +17,220 @@ import {
   formatTimestampId,
 } from '../services/articlesService';
 
-function extractHeadings(rawText) {
-  const blocks = String(rawText || '')
-    .split(/\n{2,}/)
-    .map((block) => block.trim())
-    .filter(Boolean);
+const LINK_TOKEN_REGEX =
+  /(\[[^\]]+\]\((?:https?:\/\/|www\.|[a-zA-Z0-9-]+\.[a-zA-Z]{2,})[^)\s]*\)|https?:\/\/[^\s<>"']+|(?:www\.)?[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+(?:\/[^\s<>"']*|\.(?:com|id|net|org|io|app|dev|co|xyz|info|edu|gov)\b))/g;
 
+function normalizeHref(rawUrl) {
+  const trimmed = String(rawUrl || '').trim();
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `https://${trimmed}`;
+}
+
+function parseArticleBlocks(rawText) {
+  const lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
+  const blocks = [];
+  let paragraphLines = [];
+  let listItems = [];
+
+  const flushParagraph = () => {
+    if (paragraphLines.length > 0) {
+      blocks.push({ type: 'paragraph', text: paragraphLines.join('\n') });
+      paragraphLines = [];
+    }
+  };
+
+  const flushList = () => {
+    if (listItems.length > 0) {
+      blocks.push({ type: 'list', items: listItems });
+      listItems = [];
+    }
+  };
+
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim();
+
+    if (!trimmed) {
+      flushParagraph();
+      flushList();
+      continue;
+    }
+
+    const headingMatch = trimmed.match(/^(#{1,5})\s+(.+)$/);
+    if (headingMatch) {
+      flushParagraph();
+      flushList();
+      blocks.push({
+        type: 'heading',
+        level: headingMatch[1].length,
+        text: headingMatch[2].trim(),
+      });
+      continue;
+    }
+
+    const imageMatch = trimmed.match(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+|\/[^)\s]+)\)$/);
+    if (imageMatch) {
+      flushParagraph();
+      flushList();
+      blocks.push({
+        type: 'image',
+        alt: imageMatch[1],
+        src: imageMatch[2],
+      });
+      continue;
+    }
+
+    if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+      flushParagraph();
+      listItems.push(trimmed.slice(2).trim());
+      continue;
+    }
+
+    flushList();
+    paragraphLines.push(rawLine);
+  }
+
+  flushParagraph();
+  flushList();
+  return blocks;
+}
+
+function extractHeadings(rawText) {
+  const blocks = parseArticleBlocks(rawText);
   const headings = [];
   blocks.forEach((block, index) => {
-    if (block.startsWith('## ')) {
-      headings.push({ id: `section-${index}`, text: block.slice(3).trim(), level: 2 });
-    } else if (block.startsWith('### ')) {
-      headings.push({ id: `section-${index}`, text: block.slice(4).trim(), level: 3 });
+    if (block.type === 'heading') {
+      headings.push({
+        id: `section-${index}`,
+        text: block.text,
+        level: block.level,
+      });
     }
   });
   return headings;
 }
 
+const linkStyle = {
+  color: 'var(--color-navy)',
+  fontWeight: 700,
+  textDecoration: 'underline',
+  textDecorationColor: 'var(--color-lime)',
+  textDecorationThickness: '2px',
+  textUnderlineOffset: '3px',
+  wordBreak: 'break-word',
+};
+
 function renderInlineText(text) {
-  const parts = String(text || '').split(/(\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g);
-  return parts.map((part, idx) => {
-    const match = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
-    if (match) {
-      return (
+  const str = String(text || '');
+  const nodes = [];
+  let lastIndex = 0;
+  let keyCounter = 0;
+
+  for (const match of str.matchAll(LINK_TOKEN_REGEX)) {
+    const token = match[0];
+    const start = match.index ?? 0;
+
+    // Hindari menangkap bagian domain dari alamat email (mis. nama@gmail.com)
+    if (start > 0 && str[start - 1] === '@') {
+      continue;
+    }
+
+    if (start > lastIndex) {
+      nodes.push(str.slice(lastIndex, start));
+    }
+
+    const mdMatch = token.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    if (mdMatch) {
+      nodes.push(
         <a
-          key={idx}
-          href={match[2]}
+          key={`lnk-${keyCounter++}`}
+          href={normalizeHref(mdMatch[2])}
           target="_blank"
           rel="noopener noreferrer"
-          style={{
-            color: 'var(--color-navy)',
-            fontWeight: 700,
-            textDecoration: 'underline',
-            textDecorationColor: 'var(--color-lime)',
-            textDecorationThickness: '2px',
-            textUnderlineOffset: '3px',
-          }}
+          style={linkStyle}
         >
-          {match[1]}
+          {mdMatch[1]}
         </a>
       );
+      lastIndex = start + token.length;
+      continue;
     }
-    return part;
-  });
+
+    const trailingMatch = token.match(/([.,;:!?)]+)$/);
+    const trailing = trailingMatch ? trailingMatch[1] : '';
+    const cleanUrl = trailing ? token.slice(0, -trailing.length) : token;
+
+    const looksLikeValidHost =
+      /^https?:\/\//i.test(cleanUrl) ||
+      /^www\./i.test(cleanUrl) ||
+      cleanUrl.includes('/') ||
+      /\.(com|id|net|org|io|app|dev|co|xyz|info|edu|gov)$/i.test(cleanUrl);
+
+    if (!looksLikeValidHost) {
+      nodes.push(token);
+      lastIndex = start + token.length;
+      continue;
+    }
+
+    nodes.push(
+      <a
+        key={`lnk-${keyCounter++}`}
+        href={normalizeHref(cleanUrl)}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={linkStyle}
+      >
+        {cleanUrl}
+      </a>
+    );
+    if (trailing) {
+      nodes.push(trailing);
+    }
+    lastIndex = start + token.length;
+  }
+
+  if (lastIndex < str.length) {
+    nodes.push(str.slice(lastIndex));
+  }
+
+  return nodes.length > 0 ? nodes : str;
 }
 
+const HEADING_STYLES = {
+  1: { fontSize: '1.85rem', marginTop: '2.5rem', marginBottom: '0.9rem' },
+  2: { fontSize: '1.52rem', marginTop: '2.25rem', marginBottom: '0.8rem' },
+  3: { fontSize: '1.28rem', marginTop: '1.85rem', marginBottom: '0.7rem' },
+  4: { fontSize: '1.12rem', marginTop: '1.55rem', marginBottom: '0.6rem' },
+  5: { fontSize: '0.98rem', marginTop: '1.35rem', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.03em' },
+};
+
 function renderStructuredContent(rawText) {
-  const blocks = String(rawText || '')
-    .split(/\n{2,}/)
-    .map((block) => block.trim())
-    .filter(Boolean);
+  const blocks = parseArticleBlocks(rawText);
 
   return blocks.map((block, index) => {
-    if (block.startsWith('### ')) {
+    if (block.type === 'heading') {
+      const HeadingTag = `h${Math.min(5, Math.max(1, block.level))}`;
+      const style = HEADING_STYLES[block.level] || HEADING_STYLES[2];
       return (
-        <h3
+        <HeadingTag
           key={index}
           id={`section-${index}`}
           style={{
-            fontSize: '1.22rem',
-            marginTop: '1.85rem',
-            marginBottom: '0.7rem',
+            ...style,
             color: 'var(--color-navy)',
             scrollMarginTop: '5.5rem',
           }}
         >
-          {block.slice(4).trim()}
-        </h3>
+          {renderInlineText(block.text)}
+        </HeadingTag>
       );
     }
 
-    if (block.startsWith('## ')) {
-      return (
-        <h2
-          key={index}
-          id={`section-${index}`}
-          style={{
-            fontSize: '1.52rem',
-            marginTop: '2.35rem',
-            marginBottom: '0.85rem',
-            color: 'var(--color-navy)',
-            scrollMarginTop: '5.5rem',
-          }}
-        >
-          {block.slice(3).trim()}
-        </h2>
-      );
-    }
-
-    const imageMatch = block.match(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+|\/[^)\s]+)\)$/);
-    if (imageMatch) {
+    if (block.type === 'image') {
       return (
         <figure key={index} style={{ margin: '1.75rem 0' }}>
           <img
-            src={imageMatch[2]}
-            alt={imageMatch[1] || 'Ilustrasi artikel'}
+            src={block.src}
+            alt={block.alt || 'Ilustrasi artikel'}
             style={{
               width: '100%',
               borderRadius: 'var(--radius-md)',
@@ -120,7 +239,7 @@ function renderStructuredContent(rawText) {
               display: 'block',
             }}
           />
-          {imageMatch[1] && (
+          {block.alt && (
             <figcaption
               style={{
                 fontSize: '0.78rem',
@@ -129,17 +248,14 @@ function renderStructuredContent(rawText) {
                 textAlign: 'center',
               }}
             >
-              {imageMatch[1]}
+              {block.alt}
             </figcaption>
           )}
         </figure>
       );
     }
 
-    const lines = block.split('\n').map((line) => line.trim()).filter(Boolean);
-    const isList = lines.length > 0 && lines.every((line) => line.startsWith('- ') || line.startsWith('* '));
-
-    if (isList) {
+    if (block.type === 'list') {
       return (
         <ul
           key={index}
@@ -155,7 +271,7 @@ function renderStructuredContent(rawText) {
             borderRadius: 'var(--radius-sm)',
           }}
         >
-          {lines.map((line, itemIdx) => (
+          {block.items.map((item, itemIdx) => (
             <li
               key={itemIdx}
               style={{
@@ -178,7 +294,7 @@ function renderStructuredContent(rawText) {
                   flexShrink: 0,
                 }}
               />
-              <span>{renderInlineText(line.slice(2).trim())}</span>
+              <span>{renderInlineText(item)}</span>
             </li>
           ))}
         </ul>
@@ -192,11 +308,11 @@ function renderStructuredContent(rawText) {
           fontSize: '1.02rem',
           lineHeight: 1.82,
           color: 'var(--color-text-primary)',
-          marginBottom: '1.35rem',
+          marginBottom: '1.25rem',
           whiteSpace: 'pre-line',
         }}
       >
-        {renderInlineText(block)}
+        {renderInlineText(block.text)}
       </p>
     );
   });
@@ -532,11 +648,11 @@ export default function ArticleDetailPage({ onConsultClick }) {
                         style={{
                           fontSize: '0.8rem',
                           lineHeight: 1.45,
-                          fontWeight: h.level === 2 ? 700 : 500,
-                          paddingLeft: h.level === 3 ? '0.65rem' : 0,
+                          fontWeight: h.level <= 2 ? 700 : 500,
+                          paddingLeft: `${Math.max(0, h.level - 2) * 0.6}rem`,
                           color: 'var(--color-text-secondary)',
-                          borderLeft: h.level === 2 ? '2px solid var(--color-lime)' : 'none',
-                          paddingInlineStart: h.level === 2 ? '0.55rem' : '0.65rem',
+                          borderLeft: h.level <= 2 ? '2px solid var(--color-lime)' : 'none',
+                          paddingInlineStart: h.level <= 2 ? '0.55rem' : `${0.55 + Math.max(0, h.level - 2) * 0.55}rem`,
                         }}
                       >
                         {h.text}

@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Check, Edit3, ExternalLink, Image as ImageIcon, Plus, RefreshCw, Trash2, Upload, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Check, Edit3, ExternalLink, Image as ImageIcon, Link2, List, Plus, RefreshCw, Trash2, Upload, X } from 'lucide-react';
 import {
   ARTICLE_CATEGORIES,
   createArticle,
@@ -55,6 +55,61 @@ export default function AdminArticlesTab() {
   const [slugTouched, setSlugTouched] = useState(false);
   const [form, setForm] = useState(EMPTY_ARTICLE);
   const [feedback, setFeedback] = useState(null);
+  const contentRef = useRef(null);
+
+  const applyLineFormat = (prefix) => {
+    const textarea = contentRef.current;
+    const current = form.content;
+    if (!textarea) return;
+
+    const start = textarea.selectionStart ?? current.length;
+    const end = textarea.selectionEnd ?? current.length;
+    const lineStart = current.lastIndexOf('\n', Math.max(0, start - 1)) + 1;
+    const rawLineEnd = current.indexOf('\n', end);
+    const lineEnd = rawLineEnd === -1 ? current.length : rawLineEnd;
+
+    const selectedLines = current.slice(lineStart, lineEnd).split('\n');
+    const updatedLines = selectedLines.map((line) => {
+      const stripped = line.replace(/^(#{1,5}|[-*])\s+/, '');
+      return prefix ? `${prefix}${stripped}` : stripped;
+    });
+
+    const replaced = updatedLines.join('\n');
+    const nextContent = `${current.slice(0, lineStart)}${replaced}${current.slice(lineEnd)}`;
+    setForm((prev) => ({ ...prev, content: nextContent }));
+
+    requestAnimationFrame(() => {
+      textarea.focus();
+      const cursorPos = lineStart + replaced.length;
+      textarea.setSelectionRange(cursorPos, cursorPos);
+    });
+  };
+
+  const insertLinkAtCursor = () => {
+    const textarea = contentRef.current;
+    const current = form.content;
+    if (!textarea) return;
+
+    const start = textarea.selectionStart ?? current.length;
+    const end = textarea.selectionEnd ?? current.length;
+    const selectedText = current.slice(start, end).trim();
+
+    const rawUrl = window.prompt('Masukkan alamat link (contoh: rachmn.itch.io/rating-lima atau https://...)');
+    if (!rawUrl || !rawUrl.trim()) return;
+
+    const trimmedUrl = rawUrl.trim();
+    const formattedUrl = /^https?:\/\//i.test(trimmedUrl) ? trimmedUrl : `https://${trimmedUrl}`;
+    const insertion = selectedText ? `[${selectedText}](${formattedUrl})` : trimmedUrl;
+
+    const nextContent = `${current.slice(0, start)}${insertion}${current.slice(end)}`;
+    setForm((prev) => ({ ...prev, content: nextContent }));
+
+    requestAnimationFrame(() => {
+      textarea.focus();
+      const cursorPos = start + insertion.length;
+      textarea.setSelectionRange(cursorPos, cursorPos);
+    });
+  };
 
   const loadArticles = async () => {
     setLoading(true);
@@ -402,8 +457,85 @@ export default function AdminArticlesTab() {
         </div>
 
         <div style={{ marginBottom: '1.25rem' }}>
-          <label style={labelStyle}>Isi Artikel *</label>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '0.5rem',
+              marginBottom: '0.45rem',
+            }}
+          >
+            <label style={{ ...labelStyle, marginBottom: 0 }}>Isi Artikel *</label>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+              {[
+                { label: 'Normal', prefix: '' },
+                { label: 'H1', prefix: '# ' },
+                { label: 'H2', prefix: '## ' },
+                { label: 'H3', prefix: '### ' },
+                { label: 'H4', prefix: '#### ' },
+                { label: 'H5', prefix: '##### ' },
+              ].map((btn) => (
+                <button
+                  key={btn.label}
+                  type="button"
+                  onClick={() => applyLineFormat(btn.prefix)}
+                  style={{
+                    padding: '0.25rem 0.55rem',
+                    fontSize: '0.72rem',
+                    fontWeight: 800,
+                    borderRadius: 'var(--radius-xs)',
+                    border: '1px solid var(--color-border)',
+                    backgroundColor: 'var(--color-bg)',
+                    color: 'var(--color-navy)',
+                  }}
+                >
+                  {btn.label}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => applyLineFormat('- ')}
+                title="Ubah baris jadi list"
+                style={{
+                  padding: '0.25rem 0.55rem',
+                  fontSize: '0.72rem',
+                  fontWeight: 800,
+                  borderRadius: 'var(--radius-xs)',
+                  border: '1px solid var(--color-border)',
+                  backgroundColor: 'var(--color-bg)',
+                  color: 'var(--color-navy)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '3px',
+                }}
+              >
+                <List size={12} /> List
+              </button>
+              <button
+                type="button"
+                onClick={insertLinkAtCursor}
+                title="Sisipkan link"
+                style={{
+                  padding: '0.25rem 0.55rem',
+                  fontSize: '0.72rem',
+                  fontWeight: 800,
+                  borderRadius: 'var(--radius-xs)',
+                  border: '1px solid var(--color-navy)',
+                  backgroundColor: 'var(--color-lime-light)',
+                  color: 'var(--color-navy)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '3px',
+                }}
+              >
+                <Link2 size={12} /> Link
+              </button>
+            </div>
+          </div>
           <textarea
+            ref={contentRef}
             rows={10}
             value={form.content}
             onChange={(e) => setForm({ ...form, content: e.target.value })}
