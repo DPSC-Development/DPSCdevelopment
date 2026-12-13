@@ -1,0 +1,280 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // This security rules file assumes the following data structures:
+    //
+    // Collection: admins
+    // Document ID: {uid} (Firebase Auth UID)
+    // Access: Owner-only read; NO client creates/updates/deletes (bootstrapped via Console/Admin SDK)
+    // Fields:
+    //   - email: string (required) - Admin account email
+    //   - name: string (required) - Admin display name
+    //   - role: string (required, must be "admin") - Authorization role
+    //
+    // Collection: packages
+    // Document ID: {packageId} (slugified package ID, e.g., "landing-page", "company-profile", "custom")
+    // Access: Public read for active packages (isActive == true); full read/write for admins
+    // Fields:
+    //   - category: string (required, 1..100 chars) - Category label
+    //   - name: string (required, 1..120 chars) - Package title
+    //   - desc: string (required, 1..1000 chars) - Package description
+    //   - price: string (required, 1..80 chars) - Display price string
+    //   - period: string (required, 0..60 chars) - Billing/project period label (may be "")
+    //   - features: list<string> (required, 1..20 items, each 1..300 chars) - Feature checklist
+    //   - highlight: bool (required) - Highlighted/popular badge flag
+    //   - btnText: string (required, 1..80 chars) - CTA button label
+    //   - order: number (required, 1..9999) - Display sort order
+    //   - isActive: bool (required) - Public visibility flag
+    //   - createdAt: timestamp (required, immutable on update) - Server creation timestamp
+    //   - updatedAt: timestamp (required) - Server update timestamp
+    //
+    // Collection: articles
+    // Document ID: {slug} (lowercase URL slug, 3..120 chars, matches ^[a-z0-9]+(-[a-z0-9]+)*$)
+    // Access: Public read for published articles (status == "published"); full read/write for admins
+    // Fields:
+    //   - title: string (required, 3..200 chars) - Article headline
+    //   - slug: string (required, immutable on update, equals doc ID) - URL slug
+    //   - excerpt: string (required, 10..600 chars) - Short summary
+    //   - content: string (required, 20..100000 chars) - Structured article body
+    //   - category: string (required, 1..60 chars) - Article category
+    //   - coverImage: string (required, 0..2000 chars) - "" or https/http URL or "/..." relative path
+    //   - coverStoragePath: string (required, 0..300 chars) - "" or "articles/<filename>"
+    //   - authorName: string (required, 1..100 chars) - Author display name
+    //   - readTime: string (required, 1..50 chars) - Estimated read time label
+    //   - status: string (required, "draft" | "published") - Publication state
+    //   - publishedAt: timestamp | null (required; timestamp if published, null if draft)
+    //   - createdAt: timestamp (required, immutable on update) - Server creation timestamp
+    //   - updatedAt: timestamp (required) - Server update timestamp
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user owns the resource (for user-owned documents)
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if user is an authorized admin via admins/{uid} document
+    function isAdmin() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that immutable fields have not changed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate string length bounds
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen;
+    }
+
+    // Validate URL format (must start with https:// or http://)
+    function isValidUrl(url) {
+      return url is string &&
+        (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    // Validate a single feature item at index idx (up to max size)
+    function isValidFeatureAt(features, idx) {
+      return idx >= features.size() ||
+        (features[idx] is string &&
+         features[idx].size() >= 1 &&
+         features[idx].size() <= 300);
+    }
+
+    // Validate packages.features list (1..20 non-empty bounded strings)
+    function areValidFeatures(features) {
+      return features is list &&
+        features.size() >= 1 &&
+        features.size() <= 20 &&
+        isValidFeatureAt(features, 0) &&
+        isValidFeatureAt(features, 1) &&
+        isValidFeatureAt(features, 2) &&
+        isValidFeatureAt(features, 3) &&
+        isValidFeatureAt(features, 4) &&
+        isValidFeatureAt(features, 5) &&
+        isValidFeatureAt(features, 6) &&
+        isValidFeatureAt(features, 7) &&
+        isValidFeatureAt(features, 8) &&
+        isValidFeatureAt(features, 9) &&
+        isValidFeatureAt(features, 10) &&
+        isValidFeatureAt(features, 11) &&
+        isValidFeatureAt(features, 12) &&
+        isValidFeatureAt(features, 13) &&
+        isValidFeatureAt(features, 14) &&
+        isValidFeatureAt(features, 15) &&
+        isValidFeatureAt(features, 16) &&
+        isValidFeatureAt(features, 17) &&
+        isValidFeatureAt(features, 18) &&
+        isValidFeatureAt(features, 19);
+    }
+
+    // Validate article slug format
+    function isValidSlug(slug) {
+      return slug is string &&
+        slug.size() >= 3 &&
+        slug.size() <= 120 &&
+        slug.matches("^[a-z0-9]+(-[a-z0-9]+)*$");
+    }
+
+    // Validate article cover image (empty "", https/http URL, or safe relative path "/...")
+    function isValidCoverImage(coverImage) {
+      return coverImage is string &&
+        coverImage.size() <= 2000 &&
+        (coverImage == "" ||
+         isValidUrl(coverImage) ||
+         coverImage.matches("^/[^/].*"));
+    }
+
+    // Validate article cover storage path (empty "" or "articles/<safe-filename>")
+    function isValidCoverStoragePath(storagePath) {
+      return storagePath is string &&
+        storagePath.size() <= 300 &&
+        (storagePath == "" ||
+         (storagePath.matches("^articles/[a-zA-Z0-9._-]+$") &&
+          !storagePath.matches(".*\\.\\..*")));
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidPackage(data) {
+      let allowedFields = [
+        'category',
+        'name',
+        'desc',
+        'price',
+        'period',
+        'features',
+        'highlight',
+        'btnText',
+        'order',
+        'isActive',
+        'createdAt',
+        'updatedAt'
+      ];
+      return hasRequiredFields(allowedFields) &&
+        hasOnlyAllowedFields(allowedFields) &&
+        validStringLength('category', 1, 100) &&
+        validStringLength('name', 1, 120) &&
+        validStringLength('desc', 1, 1000) &&
+        validStringLength('price', 1, 80) &&
+        validStringLength('period', 0, 60) &&
+        areValidFeatures(data.features) &&
+        data.highlight is bool &&
+        validStringLength('btnText', 1, 80) &&
+        data.order is number &&
+        data.order >= 1 &&
+        data.order <= 9999 &&
+        data.isActive is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidArticle(data, docSlug) {
+      let allowedFields = [
+        'title',
+        'slug',
+        'excerpt',
+        'content',
+        'category',
+        'coverImage',
+        'coverStoragePath',
+        'authorName',
+        'readTime',
+        'status',
+        'publishedAt',
+        'createdAt',
+        'updatedAt'
+      ];
+      return hasRequiredFields(allowedFields) &&
+        hasOnlyAllowedFields(allowedFields) &&
+        validStringLength('title', 3, 200) &&
+        isValidSlug(data.slug) &&
+        data.slug == docSlug &&
+        validStringLength('excerpt', 10, 600) &&
+        validStringLength('content', 20, 100000) &&
+        validStringLength('category', 1, 60) &&
+        isValidCoverImage(data.coverImage) &&
+        isValidCoverStoragePath(data.coverStoragePath) &&
+        validStringLength('authorName', 1, 100) &&
+        validStringLength('readTime', 1, 50) &&
+        data.status in ['draft', 'published'] &&
+        ((data.status == 'draft' && data.publishedAt == null) ||
+         (data.status == 'published' && data.publishedAt is timestamp)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Admin access control docs: owner can read own doc to verify role; no client writes
+    match /admins/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update, delete: if false;
+    }
+
+    // Pricing packages: public can read active packages; admins have full CRUD
+    match /packages/{packageId} {
+      allow read: if resource.data.isActive == true || isAdmin();
+      allow create: if isAdmin() &&
+        packageId.matches("^[a-z0-9-]+$") &&
+        packageId.size() >= 1 &&
+        packageId.size() <= 60 &&
+        isValidPackage(request.resource.data);
+      allow update: if isAdmin() &&
+        isValidPackage(request.resource.data) &&
+        areImmutableFieldsUnchanged(['createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    // Editorial articles: public can read published articles only; admins have full CRUD
+    match /articles/{slug} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow create: if isAdmin() &&
+        isValidSlug(slug) &&
+        isValidArticle(request.resource.data, slug);
+      allow update: if isAdmin() &&
+        isValidArticle(request.resource.data, slug) &&
+        areImmutableFieldsUnchanged(['slug', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    // Default deny all other paths and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

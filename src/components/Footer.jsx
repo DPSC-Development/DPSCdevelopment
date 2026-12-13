@@ -3,7 +3,7 @@ import { ArrowUp, MessageCircle, Mail } from 'lucide-react';
 import { InstagramIcon, FacebookIcon, LinkedinIcon } from './SocialIcons';
 import { BRAND_INFO } from '../data/contentData';
 
-export default function Footer({ onNavClick, onOpenPortfolio }) {
+export default function Footer({ onNavClick, onOpenPortfolio, onOpenArticles, onOpenAdmin }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -148,6 +148,11 @@ export default function Footer({ onNavClick, onOpenPortfolio }) {
                 </button>
               </li>
               <li>
+                <button onClick={onOpenArticles} style={{ color: 'var(--color-text-secondary)', textAlign: 'left' }}>
+                  Artikel &amp; Wawasan
+                </button>
+              </li>
+              <li>
                 <button onClick={() => onNavClick('tim')} style={{ color: 'var(--color-text-secondary)', textAlign: 'left' }}>
                   Tentang Tim DPS'C
                 </button>
@@ -216,6 +221,16 @@ export default function Footer({ onNavClick, onOpenPortfolio }) {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+            <button
+              onClick={onOpenAdmin}
+              style={{
+                color: 'var(--color-text-muted)',
+                fontSize: '0.72rem',
+                fontWeight: 700,
+              }}
+            >
+              ADMIN
+            </button>
             <span>DIREKAYASA DENGAN PRESISI</span>
             <button
               onClick={scrollToTop}

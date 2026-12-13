@@ -1,56 +1,103 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import UspSection from './components/UspSection';
 import PricingSection from './components/PricingSection';
 import PortfolioPreviewSection from './components/PortfolioPreviewSection';
-import PortfolioCatalogPage from './components/PortfolioCatalogPage';
 import AboutTeamSection from './components/AboutTeamSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 
+const PortfolioCatalogPage = lazy(() => import('./components/PortfolioCatalogPage'));
+const ArticlesPage = lazy(() => import('./components/ArticlesPage'));
+const ArticleDetailPage = lazy(() => import('./components/ArticleDetailPage'));
+const AdminPage = lazy(() => import('./components/AdminPage'));
+
+const DEFAULT_TITLE = "DPS'C | Development Per Second Creator | Mitra Pertumbuhan Digital & Jasa Website";
+
 export default function App() {
-  const [activePage, setActivePage] = useState('home'); // 'home' | 'portfolio'
+  const location = useLocation();
+  const navigate = useNavigate();
   const [prefilledPackage, setPrefilledPackage] = useState('');
   const [prefilledProject, setPrefilledProject] = useState('');
 
-  // Handle CTA interactions from home
-  const handleConsultClick = () => {
-    setActivePage('home');
+  const pathname = location.pathname;
+  const activePage = pathname.startsWith('/portofolio')
+    ? 'portfolio'
+    : pathname.startsWith('/artikel')
+    ? 'artikel'
+    : pathname.startsWith('/admin')
+    ? 'admin'
+    : 'home';
+
+  useEffect(() => {
+    if (activePage === 'home') {
+      document.title = DEFAULT_TITLE;
+    } else if (activePage === 'portfolio') {
+      document.title = "Portofolio Proyek Digital | DPS'C";
+    }
+  }, [activePage]);
+
+  const setActivePage = (page) => {
+    if (page === 'portfolio') navigate('/portofolio');
+    else if (page === 'artikel') navigate('/artikel');
+    else if (page === 'admin') navigate('/admin');
+    else navigate('/');
+  };
+
+  const scrollToHomeSection = (sectionId) => {
+    if (activePage !== 'home') {
+      navigate('/');
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 140);
+      return;
+    }
     setTimeout(() => {
-      const el = document.getElementById('kontak');
+      const el = document.getElementById(sectionId);
       if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 100);
+    }, 60);
+  };
+
+  const handleConsultClick = () => {
+    scrollToHomeSection('kontak');
   };
 
   const handleSelectPackage = (packageName) => {
     setPrefilledPackage(packageName);
-    setActivePage('home');
-    setTimeout(() => {
-      const el = document.getElementById('kontak');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 100);
+    scrollToHomeSection('kontak');
   };
 
   const handleOpenPortfolio = () => {
-    setActivePage('portfolio');
+    navigate('/portofolio');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenArticles = () => {
+    navigate('/artikel');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleBackToHome = () => {
-    setActivePage('home');
+    navigate('/');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleConsultWithProject = (projectTitle) => {
     setPrefilledProject(projectTitle);
-    setActivePage('home');
-    setTimeout(() => {
-      const el = document.getElementById('kontak');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 100);
+    scrollToHomeSection('kontak');
   };
+
+  if (activePage === 'admin') {
+    return (
+      <Suspense fallback={<div style={{ padding: '4rem 1.5rem', textAlign: 'center', fontWeight: 700 }}>Memuat Admin Panel...</div>}>
+        <AdminPage onBackToSite={handleBackToHome} />
+      </Suspense>
+    );
+  }
 
   return (
     <div className="dpsc-app" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -59,57 +106,63 @@ export default function App() {
 
       {/* Main Content Area */}
       <main style={{ flexGrow: 1 }}>
-        {activePage === 'home' ? (
-          <>
-            {/* 1. Hero Section */}
-            <HeroSection
-              onOpenPortfolio={handleOpenPortfolio}
-              onConsultClick={handleConsultClick}
-            />
-
-            {/* 2. Nilai, Keunggulan & Alur Kerja Transparan */}
-            <UspSection onConsultClick={handleConsultClick} />
-
-            {/* 3. Paket Harga Terstruktur */}
-            <PricingSection onSelectPackage={handleSelectPackage} />
-
-            {/* 4. Cuplikan Portofolio Unggulan */}
-            <PortfolioPreviewSection
-              onOpenAllPortfolio={handleOpenPortfolio}
-              onSelectProject={() => {
-                setActivePage('portfolio');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
-
-            {/* 5. Tentang Kami (Founding Team) */}
-            <AboutTeamSection onConsultClick={handleConsultClick} />
-
-            {/* 6. Kontak & Konsultasi Langsung */}
-            <ContactSection
-              prefilledPackage={prefilledPackage}
-              prefilledProject={prefilledProject}
-            />
-          </>
-        ) : (
-          /* Halaman Katalog Portofolio Terpisah */
-          <PortfolioCatalogPage
-            onBackToHome={handleBackToHome}
-            onConsultWithProject={handleConsultWithProject}
+        <Suspense fallback={<div style={{ padding: '5rem 1.5rem', textAlign: 'center', fontWeight: 700 }}>Memuat halaman...</div>}>
+          <Routes>
+          <Route
+            path="/"
+            element={
+              <>
+                <HeroSection
+                  onOpenPortfolio={handleOpenPortfolio}
+                  onConsultClick={handleConsultClick}
+                />
+                <UspSection onConsultClick={handleConsultClick} />
+                <PricingSection onSelectPackage={handleSelectPackage} />
+                <PortfolioPreviewSection
+                  onOpenAllPortfolio={handleOpenPortfolio}
+                  onSelectProject={handleOpenPortfolio}
+                />
+                <AboutTeamSection onConsultClick={handleConsultClick} />
+                <ContactSection
+                  prefilledPackage={prefilledPackage}
+                  prefilledProject={prefilledProject}
+                />
+              </>
+            }
           />
-        )}
+          <Route
+            path="/portofolio"
+            element={
+              <PortfolioCatalogPage
+                onBackToHome={handleBackToHome}
+                onConsultWithProject={handleConsultWithProject}
+              />
+            }
+          />
+          <Route
+            path="/artikel"
+            element={
+              <ArticlesPage
+                onBackToHome={handleBackToHome}
+                onConsultClick={handleConsultClick}
+              />
+            }
+          />
+          <Route
+            path="/artikel/:slug"
+            element={<ArticleDetailPage onConsultClick={handleConsultClick} />}
+          />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </main>
 
       {/* Global Footer */}
       <Footer
-        onNavClick={(id) => {
-          if (activePage !== 'home') setActivePage('home');
-          setTimeout(() => {
-            const el = document.getElementById(id);
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-          }, 100);
-        }}
+        onNavClick={scrollToHomeSection}
         onOpenPortfolio={handleOpenPortfolio}
+        onOpenArticles={handleOpenArticles}
+        onOpenAdmin={() => navigate('/admin')}
       />
 
       {/* Floating WhatsApp CTA */}

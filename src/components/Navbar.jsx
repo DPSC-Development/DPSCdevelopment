@@ -11,6 +11,7 @@ export default function Navbar({ activePage, setActivePage }) {
     { label: 'KEUNGGULAN', id: 'keunggulan', page: 'home' },
     { label: 'PAKET HARGA', id: 'harga', page: 'home' },
     { label: 'PORTOFOLIO', id: 'portofolio-preview', page: 'home' },
+    { label: 'ARTIKEL', id: 'artikel', page: 'artikel' },
     { label: 'TENTANG KAMI', id: 'tim', page: 'home' },
     { label: 'KONTAK', id: 'kontak', page: 'home' },
   ];
@@ -22,6 +23,16 @@ export default function Navbar({ activePage, setActivePage }) {
 
       if (activePage === 'portfolio') {
         setActiveSection('portofolio-preview');
+        return;
+      }
+
+      if (activePage === 'artikel') {
+        setActiveSection('artikel');
+        return;
+      }
+
+      if (activePage !== 'home') {
+        setActiveSection('');
         return;
       }
 
@@ -74,6 +85,13 @@ export default function Navbar({ activePage, setActivePage }) {
 
   const handleNavClick = (link) => {
     setMobileMenuOpen(false);
+
+    if (link.page === 'artikel') {
+      setActivePage('artikel');
+      setActiveSection('artikel');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
 
     if (link.page === 'portfolio') {
       setActivePage('portfolio');
@@ -140,6 +158,7 @@ export default function Navbar({ activePage, setActivePage }) {
           {navLinks.map((link) => {
             const isActive =
               (link.id === 'portofolio-preview' && activePage === 'portfolio') ||
+              (link.id === 'artikel' && activePage === 'artikel') ||
               (activePage === 'home' && activeSection === link.id);
 
             return (
@@ -268,6 +287,7 @@ export default function Navbar({ activePage, setActivePage }) {
             {navLinks.map((link) => {
               const isActive =
                 (link.id === 'portofolio-preview' && activePage === 'portfolio') ||
+                (link.id === 'artikel' && activePage === 'artikel') ||
                 (activePage === 'home' && activeSection === link.id);
 
               return (

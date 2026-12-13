@@ -444,3 +444,41 @@ input, textarea, select {
   border-color: rgba(12, 20, 26, 0.25);
   color: var(--color-navy);
 }
+
+/* Editorial Article Detail Layout */
+.article-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.article-body-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.article-sidebar-sticky {
+  position: static;
+}
+
+@media (min-width: 900px) {
+  .article-hero-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+
+@media (min-width: 1040px) {
+  .article-body-grid {
+    grid-template-columns: 225px minmax(0, 1fr) 235px;
+    gap: 2.75rem;
+  }
+
+  .article-sidebar-sticky {
+    position: sticky;
+    top: 5.25rem;
+  }
+}

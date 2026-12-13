@@ -1,66 +1,22 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check, ArrowRight, Lightbulb, Code2, ShieldCheck, TrendingUp } from 'lucide-react';
 import Reveal from './Reveal';
+import { DEFAULT_PACKAGES, fetchPublicPackages } from '../services/packagesService';
 
 export default function PricingSection({ onSelectPackage }) {
-  const packages = [
-    {
-      id: 'landing-page',
-      category: 'STARTER / EVENT & PROMOSI',
-      name: 'Paket Landing Page',
-      desc: 'Website satu halaman terfokus & berkonversi tinggi, cocok untuk promosi produk, event, launching, atau UMKM yang ingin langsung menerima pesanan.',
-      price: 'Rp 700.000',
-      period: '/proyek',
-      features: [
-        '1 Halaman Web Responsif & Cepat',
-        'Hosting Aktif Selama 1 Tahun',
-        'Domain (.my.id / .biz.id) Selama 1 Tahun',
-        'Custom UI/UX Design (Bukan Template Pasaran)',
-        'Integrasi Tombol WhatsApp & Form Kontak',
-        'Setup Lengkap & Siap Pakai Hingga Live',
-      ],
-      highlight: false,
-      btnText: 'PILIH PAKET LANDING PAGE',
-    },
-    {
-      id: 'company-profile',
-      category: 'PRO / BISNIS & INSTANSI',
-      name: 'Paket Company Profile',
-      desc: 'Website representatif 5 halaman untuk membangun kredibilitas bisnis, dilengkapi panel admin mandiri, database, dan garansi maintenance 1 tahun.',
-      price: 'Rp 2.000.000',
-      period: '/proyek',
-      features: [
-        '5 Halaman Web Lengkap & Interaktif',
-        '1 Halaman Admin (Dashboard Kelola Konten)',
-        'Domain (.my.id / .biz.id) Selama 1 Tahun',
-        'Cloud Hosting Andal Selama 1 Tahun',
-        'Maintenance Sistem Penuh Selama 1 Tahun',
-        'Database Terintegrasi + File Data Object',
-        'Custom Design Eksklusif & SEO-Friendly',
-      ],
-      highlight: true,
-      btnText: 'PILIH PAKET COMPANY PROFILE',
-    },
-    {
-      id: 'custom',
-      category: 'SISTEM KHUSUS & WEB APP',
-      name: 'Paket Custom',
-      desc: 'Sistem web tailor-made sesuai kebutuhan unik bisnis Anda. Sudah mencakup fondasi Paket Company Profile dengan fleksibilitas fitur tanpa batas.',
-      price: 'Start Rp 2.000.000',
-      period: '- Your Price',
-      features: [
-        'Minimum Paket Company Profile Lengkap',
-        '1 Halaman Admin / Dashboard Kustom',
-        'Domain (.my.id / .biz.id) + Hosting 1 Tahun',
-        'Maintenance Sistem Penuh 1 Tahun',
-        'Custom Feature & Desain Sesuai Alur Bisnis Anda',
-        'Rate Frontend Feature: Rp 30.000 / jam',
-        'Rate Backend Feature: Rp 50.000 / jam',
-      ],
-      highlight: false,
-      btnText: 'KONSULTASIKAN KEBUTUHAN',
-    },
-  ];
+  const [packages, setPackages] = useState(DEFAULT_PACKAGES);
+
+  useEffect(() => {
+    let active = true;
+    fetchPublicPackages().then(({ packages: loaded }) => {
+      if (active && Array.isArray(loaded) && loaded.length > 0) {
+        setPackages(loaded);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <section id="harga" className="section-padding" style={{ backgroundColor: 'var(--color-bg)', borderBottom: '1px solid var(--color-border)' }}>
