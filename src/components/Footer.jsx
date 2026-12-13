@@ -221,7 +221,6 @@ export default function Footer({ onNavClick, onOpenPortfolio, onOpenArticles }) 
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-            <span>DIREKAYASA DENGAN PRESISI</span>
             <button
               onClick={scrollToTop}
               style={{
