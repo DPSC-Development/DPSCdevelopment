@@ -23,6 +23,7 @@ export const ARTICLE_CATEGORIES = [
   'Studi Kasus',
   'Teknologi',
   'Panduan Digital',
+  'Game',
 ];
 
 export function slugifyArticleTitle(title) {

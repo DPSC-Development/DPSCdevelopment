@@ -144,7 +144,7 @@ export default function AdminArticlesTab() {
     if (form.title.trim().length < 3 || form.excerpt.trim().length < 10 || form.content.trim().length < 20) {
       setFeedback({
         type: 'error',
-        text: 'Judul (min 3 karakter), ringkasan (min 10 karakter), dan isi artikel (min 20 karakter) wajib diisi.',
+        text: 'Judul (min 3 karakter), description (min 10 karakter), dan isi artikel (min 20 karakter) wajib diisi.',
       });
       return;
     }
@@ -309,14 +309,14 @@ export default function AdminArticlesTab() {
           </div>
 
           <div>
-            <label style={labelStyle}>Status Publikasi *</label>
+            <label style={labelStyle}>Status *</label>
             <select
               value={form.status}
               onChange={(e) => setForm({ ...form, status: e.target.value })}
               style={inputStyle}
             >
-              <option value="published">Published (Tampil di Web)</option>
-              <option value="draft">Draft (Disimpan Privat)</option>
+              <option value="published">Publish</option>
+              <option value="draft">Draft</option>
             </select>
           </div>
         </div>
@@ -331,7 +331,7 @@ export default function AdminArticlesTab() {
             borderRadius: 'var(--radius-xs)',
           }}
         >
-          <label style={labelStyle}>Gambar Cover Artikel (Upload ke Firebase Storage atau URL)</label>
+          <label style={labelStyle}>Cover Artikel</label>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
             <label
               className="btn btn-outline"
@@ -386,26 +386,24 @@ export default function AdminArticlesTab() {
         </div>
 
         <div style={{ marginBottom: '1rem' }}>
-          <label style={labelStyle}>Ringkasan Singkat (Excerpt) *</label>
+          <label style={labelStyle}>Description *</label>
           <textarea
             rows={2}
             value={form.excerpt}
             onChange={(e) => setForm({ ...form, excerpt: e.target.value })}
-            placeholder="Ringkasan 1-2 kalimat yang muncul di kartu artikel dan pratinjau..."
+            placeholder="Deskripsi singkat artikel..."
             style={{ ...inputStyle, resize: 'vertical' }}
             required
           />
         </div>
 
         <div style={{ marginBottom: '1.25rem' }}>
-          <label style={labelStyle}>
-            Isi Artikel * (Pisahkan paragraf dengan Enter 2x, &quot;## &quot; subjudul, &quot;- &quot; list, &quot;![ket](https://...)&quot; gambar sisipan)
-          </label>
+          <label style={labelStyle}>Isi Artikel *</label>
           <textarea
             rows={10}
             value={form.content}
             onChange={(e) => setForm({ ...form, content: e.target.value })}
-            placeholder={'Paragraf pembuka artikel...\n\n## Subjudul Bagian Pertama\n\nPenjelasan lengkap...\n\n![Ilustrasi workflow](https://...)\n\n- Poin pertama\n- Poin kedua'}
+            placeholder="Tulis isi artikel di sini..."
             style={{ ...inputStyle, resize: 'vertical', lineHeight: 1.65 }}
             required
           />
