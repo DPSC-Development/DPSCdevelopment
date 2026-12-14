@@ -6,7 +6,7 @@ export const BRAND_INFO = {
   tagline: "Mitra Pertumbuhan Digital & Pengembang Website Modern",
   headline: "Bangun Kehadiran Digital yang Kredibel, Cepat, dan Transparan.",
   subheadline: "Kami membantu organisasi kampus, UMKM, instansi, dan personal mewujudkan website berkinerja tinggi dengan transparansi progres pengerjaan real-time.",
-  email: "dpsc.webdev@gmail.com",
+  email: "halo@dpsc.my.id",
   whatsappNumber: "6285111759162",
   whatsappDisplay: "+62 851-1175-9162",
   address: "Indonesia (Remote-First Development Team)",
