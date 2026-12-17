@@ -18,6 +18,14 @@ const AdminPage = lazy(() => import('./components/AdminPage'));
 
 const DEFAULT_TITLE = "DPS'C | Development Per Second Creator | Mitra Pertumbuhan Digital & Jasa Website";
 
+function getAdminPath() {
+  const raw = String(import.meta.env.VITE_ADMIN_PATH || '/admin').trim();
+  const normalized = (raw.startsWith('/') ? raw : `/${raw}`).replace(/\/+$/, '');
+  return normalized || '/admin';
+}
+
+const ADMIN_PATH = getAdminPath();
+
 export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -29,7 +37,7 @@ export default function App() {
     ? 'portfolio'
     : pathname.startsWith('/artikel')
     ? 'artikel'
-    : pathname.startsWith('/admin')
+    : pathname === ADMIN_PATH || pathname.startsWith(`${ADMIN_PATH}/`)
     ? 'admin'
     : 'home';
 
@@ -52,7 +60,7 @@ export default function App() {
       applyPageSeo({
         title: "Admin Panel | DPS'C",
         description: "Panel administrasi internal DPS'C.",
-        path: '/admin',
+        path: ADMIN_PATH,
         robots: 'noindex, nofollow',
       });
     }
@@ -61,7 +69,7 @@ export default function App() {
   const setActivePage = (page) => {
     if (page === 'portfolio') navigate('/portofolio');
     else if (page === 'artikel') navigate('/artikel');
-    else if (page === 'admin') navigate('/admin');
+    else if (page === 'admin') navigate(ADMIN_PATH);
     else navigate('/');
   };
 
