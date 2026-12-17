@@ -14,6 +14,7 @@ export default function Footer({ onNavClick, onOpenPortfolio, onOpenArticles }) 
 
   return (
     <footer
+      className="footer-mobile-space"
       style={{
         backgroundColor: 'var(--color-bg)',
         borderTop: '1px solid var(--color-border)',
@@ -26,9 +27,9 @@ export default function Footer({ onNavClick, onOpenPortfolio, onOpenArticles }) 
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '3rem',
-            marginBottom: '3.5rem',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+            gap: '2.5rem',
+            marginBottom: '3rem',
           }}
         >
           {/* Column 1: Brand Info */}

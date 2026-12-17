@@ -42,8 +42,8 @@ export default function PricingSection({ onSelectPackage }) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '1.75rem',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+            gap: '1.5rem',
             alignItems: 'stretch',
             marginBottom: '2.5rem',
           }}
@@ -58,7 +58,7 @@ export default function PricingSection({ onSelectPackage }) {
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                  padding: '2.25rem 2rem',
+                  padding: 'clamp(1.45rem, 4vw, 2.25rem) clamp(1.25rem, 3.5vw, 2rem)',
                   backgroundColor: 'var(--color-surface)',
                   border: pkg.highlight ? '2.5px solid var(--color-navy)' : '1px solid var(--color-border)',
                   boxShadow: pkg.highlight ? 'var(--shadow-lg)' : 'none',
@@ -174,8 +174,8 @@ export default function PricingSection({ onSelectPackage }) {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-                gap: '1.35rem',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+                gap: '1.25rem',
               }}
             >
               {/* Col 1: Custom Feature Rate */}

@@ -229,7 +229,7 @@ export default function AdminPackagesTab() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
             gap: '1rem',
             marginBottom: '1rem',
           }}
@@ -418,7 +418,7 @@ export default function AdminPackagesTab() {
             Koleksi `packages` di Firestore masih kosong. Klik tombol <strong>SEED 3 PAKET DEFAULT</strong> di atas untuk langsung mengisi 3 paket awal DPS'C, lalu Anda bisa mengeditnya kapan saja.
           </p>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.25rem' }}>
             {packages.map((pkg) => (
               <div
                 key={pkg.id}

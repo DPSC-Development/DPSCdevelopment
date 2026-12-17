@@ -132,7 +132,7 @@ export default function ArticlesPage({ onBackToHome, onConsultClick }) {
             <Reveal delay={0}>
               <h1
                 style={{
-                  fontSize: 'clamp(2.15rem, 5vw, 3.75rem)',
+                  fontSize: 'clamp(1.75rem, 5vw, 3.75rem)',
                   fontWeight: 800,
                   color: 'var(--color-navy)',
                   lineHeight: 1.2,
@@ -214,7 +214,7 @@ export default function ArticlesPage({ onBackToHome, onConsultClick }) {
               })}
             </div>
 
-            <div style={{ position: 'relative', minWidth: '250px', flex: '0 1 310px' }}>
+            <div style={{ position: 'relative', minWidth: 0, flex: '1 1 240px', maxWidth: '100%' }}>
               <Search
                 size={16}
                 style={{
@@ -250,8 +250,8 @@ export default function ArticlesPage({ onBackToHome, onConsultClick }) {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))',
-                gap: '1.75rem',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))',
+                gap: '1.5rem',
               }}
             >
               {[1, 2, 3].map((n) => (
@@ -278,7 +278,7 @@ export default function ArticlesPage({ onBackToHome, onConsultClick }) {
               className="card"
               style={{
                 backgroundColor: 'var(--color-surface)',
-                padding: '3.5rem 2rem',
+                padding: 'clamp(1.75rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2rem)',
                 textAlign: 'center',
                 maxWidth: '640px',
                 margin: '0 auto',
@@ -341,8 +341,8 @@ export default function ArticlesPage({ onBackToHome, onConsultClick }) {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-                gap: '1.75rem',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))',
+                gap: '1.5rem',
               }}
             >
               {filteredArticles.map((article) => (
