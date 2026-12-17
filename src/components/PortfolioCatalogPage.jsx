@@ -106,7 +106,7 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
             <Reveal delay={0}>
               <h1
                 style={{
-                  fontSize: 'clamp(2.15rem, 5vw, 3.75rem)',
+                  fontSize: 'clamp(1.75rem, 5vw, 3.75rem)',
                   fontWeight: 800,
                   color: 'var(--color-navy)',
                   lineHeight: 1.2,

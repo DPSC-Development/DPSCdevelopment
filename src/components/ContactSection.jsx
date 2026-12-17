@@ -139,10 +139,17 @@ export default function ContactSection({ prefilledPackage, prefilledProject }) {
               <button
                 onClick={handleDirectWhatsApp}
                 className="btn btn-primary"
-                style={{ width: '100%', padding: '0.9rem', fontSize: '0.9rem', letterSpacing: '0.03em' }}
+                style={{
+                  width: '100%',
+                  padding: '0.9rem 1rem',
+                  fontSize: 'clamp(0.78rem, 2.6vw, 0.9rem)',
+                  letterSpacing: '0.03em',
+                  flexWrap: 'wrap',
+                  textAlign: 'center',
+                }}
               >
-                <MessageCircle size={18} />
-                CHAT WHATSAPP SEKARANG ({BRAND_INFO.whatsappDisplay})
+                <MessageCircle size={18} style={{ flexShrink: 0 }} />
+                <span>CHAT WHATSAPP SEKARANG ({BRAND_INFO.whatsappDisplay})</span>
               </button>
               </div>
             </Reveal>

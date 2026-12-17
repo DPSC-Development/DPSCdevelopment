@@ -543,7 +543,7 @@ export default function ArticleDetailPage({ onConsultClick }) {
 
               <h1
                 style={{
-                  fontSize: 'clamp(1.85rem, 3.6vw, 2.75rem)',
+                  fontSize: 'clamp(1.55rem, 4.5vw, 2.75rem)',
                   lineHeight: 1.15,
                   color: 'var(--color-navy)',
                   marginBottom: '1rem',
@@ -1002,7 +1002,7 @@ export default function ArticleDetailPage({ onConsultClick }) {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
                 gap: '1.35rem',
               }}
             >

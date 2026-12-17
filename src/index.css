@@ -58,6 +58,7 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -453,6 +454,15 @@ input, textarea, select {
 }
 
 @media (max-width: 640px) {
+  .card {
+    padding: 1.25rem;
+  }
+
+  .btn {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.85rem;
+  }
+
   .portfolio-card-body {
     padding: 1.1rem 1.15rem 1.25rem 1.15rem;
     gap: 0.55rem;
