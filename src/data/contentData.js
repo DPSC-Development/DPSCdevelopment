@@ -11,7 +11,7 @@ export const BRAND_INFO = {
   whatsappDisplay: "+62 851-1175-9162",
   address: "Indonesia (Remote-First Development Team)",
   socials: {
-    instagram: "https://www.instagram.com/dpsc.webdev/",
+    instagram: "https://www.instagram.com/dpsc.team/",
     tiktok: "https://tiktok.com/@dpsc.dev",
     facebook: "https://facebook.com/dpsc.dev",
     linkedin: "https://linkedin.com/company/dpsc-creator"
