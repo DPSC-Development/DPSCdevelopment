@@ -59,12 +59,12 @@ export default function HeroSection({ onOpenPortfolio, onConsultClick }) {
           <Reveal delay={0}>
             <h1
               style={{
-                fontSize: 'clamp(2.15rem, 5.4vw, 4.15rem)',
+                fontSize: 'clamp(1.75rem, 5.2vw, 4.15rem)',
                 fontWeight: 800,
                 color: 'var(--color-navy)',
-                lineHeight: 1.18,
+                lineHeight: 1.2,
                 letterSpacing: '-0.035em',
-                marginBottom: '1.65rem',
+                marginBottom: '1.5rem',
                 textTransform: 'uppercase',
               }}
             >
@@ -104,10 +104,11 @@ export default function HeroSection({ onOpenPortfolio, onConsultClick }) {
           {/* Centered Action Buttons */}
           <Reveal delay={170}>
             <div
+              className="hero-actions"
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
-                gap: '0.95rem',
+                gap: '0.85rem',
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
@@ -136,6 +137,19 @@ export default function HeroSection({ onOpenPortfolio, onConsultClick }) {
           </Reveal>
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 520px) {
+          .hero-actions {
+            flex-direction: column;
+            width: 100%;
+          }
+          .hero-actions .btn {
+            width: 100%;
+            justify-content: center;
+          }
+        }
+      `}</style>
     </section>
   );
 }

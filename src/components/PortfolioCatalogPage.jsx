@@ -267,13 +267,13 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
             style={{
               backgroundColor: 'var(--color-navy)',
               borderRadius: 'var(--radius-md)',
-              padding: 'clamp(2.5rem, 5vw, 4rem)',
+              padding: 'clamp(1.5rem, 4.5vw, 3.5rem)',
             color: '#FFFFFF',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '2.5rem',
+            gap: '2rem',
           }}
         >
           <div style={{ maxWidth: '640px' }}>
@@ -316,7 +316,7 @@ export default function PortfolioCatalogPage({ onBackToHome, onConsultWithProjec
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', minWidth: '280px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', flex: '1 1 250px', width: '100%', maxWidth: '340px' }}>
             <button
               onClick={() => onConsultWithProject('Katalog Proyek Terpilih')}
               className="btn btn-primary"

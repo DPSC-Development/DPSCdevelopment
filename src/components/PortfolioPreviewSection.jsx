@@ -41,9 +41,9 @@ export default function PortfolioPreviewSection({ onOpenAllPortfolio }) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '1.75rem',
-            marginBottom: '3.5rem',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
+            gap: '1.5rem',
+            marginBottom: '3.25rem',
           }}
         >
           {previewProjects.map((p, idx) => (
