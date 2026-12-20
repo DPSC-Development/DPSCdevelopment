@@ -27,29 +27,38 @@ async function fetchPublishedArticleUrls() {
     endpoint.searchParams.set('key', apiKey);
   }
 
-  const response = await fetch(endpoint.toString(), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      structuredQuery: {
-        from: [{ collectionId: 'articles' }],
-        select: {
-          fields: [
-            { fieldPath: 'slug' },
-            { fieldPath: 'updatedAt' },
-            { fieldPath: 'publishedAt' },
-          ],
-        },
-        where: {
-          fieldFilter: {
-            field: { fieldPath: 'status' },
-            op: 'EQUAL',
-            value: { stringValue: 'published' },
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 2000);
+
+  let response;
+  try {
+    response = await fetch(endpoint.toString(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal,
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: 'articles' }],
+          select: {
+            fields: [
+              { fieldPath: 'slug' },
+              { fieldPath: 'updatedAt' },
+              { fieldPath: 'publishedAt' },
+            ],
+          },
+          where: {
+            fieldFilter: {
+              field: { fieldPath: 'status' },
+              op: 'EQUAL',
+              value: { stringValue: 'published' },
+            },
           },
         },
-      },
-    }),
-  });
+      }),
+    });
+  } finally {
+    clearTimeout(timeoutId);
+  }
 
   if (!response.ok) {
     throw new Error(`Firestore runQuery HTTP ${response.status}`);
@@ -83,19 +92,23 @@ async function fetchPublishedArticleUrls() {
 }
 
 export default async function handler(req, res) {
-  const today = new Date().toISOString().slice(0, 10);
-  const staticUrls = [
-    { loc: `${SITE_URL}/`, lastmod: today, changefreq: 'weekly', priority: '1.0' },
-    { loc: `${SITE_URL}/portofolio`, lastmod: today, changefreq: 'monthly', priority: '0.8' },
-    { loc: `${SITE_URL}/artikel`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
-  ];
-
   let articleUrls = [];
   try {
     articleUrls = await fetchPublishedArticleUrls();
   } catch (err) {
     console.warn('Sitemap fallback (gagal memuat artikel Firestore):', err?.message || err);
   }
+
+  const latestArticleDate = articleUrls.reduce(
+    (latest, item) => (item.lastmod > latest ? item.lastmod : latest),
+    '2026-12-17'
+  );
+
+  const staticUrls = [
+    { loc: `${SITE_URL}/`, lastmod: '2026-12-17', changefreq: 'weekly', priority: '1.0' },
+    { loc: `${SITE_URL}/portofolio`, lastmod: '2026-12-17', changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE_URL}/artikel`, lastmod: latestArticleDate, changefreq: 'weekly', priority: '0.9' },
+  ];
 
   const allUrls = [...staticUrls, ...articleUrls];
   const xmlItems = allUrls
@@ -116,6 +129,7 @@ ${xmlItems}
 `;
 
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
+  res.setHeader('CDN-Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
   res.status(200).send(xml);
 }
